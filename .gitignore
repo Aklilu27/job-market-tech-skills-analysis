@@ -1,0 +1,131 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# ==============================
+# Jupyter / Zeppelin
+# ==============================
+.ipynb_checkpoints/
+.sparkStaging/
+zeppelin-*.log
+
+# ==============================
+# Apache Spark
+# ==============================
+spark-warehouse/
+metastore_db/
+derby.log/
+*.parquet.crc
+*.csv.crc
+*.json.crc
+
+# ==============================
+# Datasets
+# ==============================
+# Ignore downloaded raw datasets
+dataset/raw/*
+!dataset/raw/.gitkeep
+
+# Ignore generated processed datasets
+dataset/processed/*
+!dataset/processed/.gitkeep
+
+# ==============================
+# Logs
+# ==============================
+logs/
+*.log
+
+# ==============================
+# Docker
+# ==============================
+.docker/
+*.pid
+
+# ==============================
+# Environment Variables
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDEs and Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Machine Learning
+# ==============================
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+models/*.pth
+
+# ==============================
+# Temporary Files
+# ==============================
+tmp/
+temp/
+.cache/
+```
+
+## Important: Keep your project structure
+
+Git will ignore large downloaded datasets but preserve your project folders if you add `.gitkeep` files.
+
+Run these PowerShell commands:
+
+```powershell
+New-Item -ItemType File -Force dataset\raw\.gitkeep
+New-Item -ItemType File -Force dataset\processed\.gitkeep
+New-Item -ItemType File -Force notebooks\.gitkeep
+```
+
+## Files that should be uploaded to GitHub
+
+<badge color="success">Commit these</badge>
+
+- `.gitignore`
+- `docker-compose.yml`
+- `README.md`
+- `config/spark-defaults.conf`
+- Python source code
+- Zeppelin notebook exports
+- Power BI project files, if appropriate
+- Dataset download scripts
+
+<badge color="warning">Do not commit these</badge>
+
+- Large raw datasets
+- Processed datasets
+- Passwords and API tokens
+- Virtual environments
+- Temporary Spark files
+- Logs

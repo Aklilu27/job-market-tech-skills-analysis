@@ -1,0 +1,67 @@
+
+services:
+
+  # Copy Spark distribution into a persistent Docker volume
+  spark-distribution:
+    image: apache/spark:3.5.10
+    container_name: grouph-spark-copy
+
+    entrypoint: ["/bin/bash", "-lc"]
+
+    command: >
+      set -e;
+      if [ ! -x /spark-dist/bin/spark-submit ]; then
+        echo "Copying Spark distribution...";
+        cp -a /opt/spark/. /spark-dist/;
+      else
+        echo "Spark distribution already exists.";
+      fi;
+      echo "Spark distribution is ready."
+
+    volumes:
+      - spark_distribution:/spark-dist
+
+    restart: "no"
+
+  # Apache Zeppelin notebook environment
+  zeppelin:
+    image: apache/zeppelin:0.12.1
+    container_name: grouph-zeppelin
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+      - "4040:4040"
+
+    environment:
+      SPARK_HOME: /opt/spark
+      SPARK_CONF_DIR: /config
+      ZEPPELIN_IN_DOCKER: "true"
+      ZEPPELIN_LOG_DIR: /logs
+      ZEPPELIN_NOTEBOOK_DIR: /notebook
+
+    volumes:
+      # Spark installation (read-only)
+      - spark_distribution:/opt/spark:ro
+
+      # Spark configuration (separate directory)
+      - ./config/spark-defaults.conf:/config/spark-defaults.conf:ro
+
+      # Project datasets
+      - ./dataset/raw:/data/raw
+      - ./dataset/processed:/data/processed
+
+      # Zeppelin notebooks and logs
+      - ./notebooks:/notebook
+      - ./logs:/logs
+
+    depends_on:
+      spark-distribution:
+        condition: service_completed_successfully
+
+    mem_limit: 2500m
+    cpus: 3.0
+
+volumes:
+  spark_distribution:
+    name: bigdataproject_spark_distribution
