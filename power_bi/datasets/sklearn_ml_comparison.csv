@@ -1,0 +1,4 @@
+Model,Engine,Train_Rows,Test_Rows,MAE,MSE,RMSE,R2
+Linear Regression,Scikit-learn,26128,6532,31849.7,1840598184.58,42902.19,0.2312
+Decision Tree Regressor,Scikit-learn,26128,6532,31805.71,1834671796.81,42833.07,0.2337
+Random Forest Regressor,Scikit-learn,26128,6532,30932.34,1753021688.16,41869.1,0.2678

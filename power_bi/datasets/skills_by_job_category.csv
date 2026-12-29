@@ -1,0 +1,101 @@
+job_title_short,skill,skill_category,mention_count,rank
+Business Analyst,sql,Programming Language,17346,1
+Business Analyst,excel,Cloud / BI / Dev Tool,17107,2
+Business Analyst,tableau,Cloud / BI / Dev Tool,9313,3
+Business Analyst,power bi,Cloud / BI / Dev Tool,9228,4
+Business Analyst,python,Programming Language,8089,5
+Business Analyst,powerpoint,Cloud / BI / Dev Tool,4583,6
+Business Analyst,r,Programming Language,4032,7
+Business Analyst,word,Cloud / BI / Dev Tool,3666,8
+Business Analyst,sap,Cloud / BI / Dev Tool,3641,9
+Business Analyst,sas,Programming Language,3602,10
+Cloud Engineer,python,Programming Language,3116,1
+Cloud Engineer,aws,Cloud / BI / Dev Tool,3075,2
+Cloud Engineer,azure,Cloud / BI / Dev Tool,2943,3
+Cloud Engineer,sql,Programming Language,2227,4
+Cloud Engineer,linux,Cloud / BI / Dev Tool,1637,5
+Cloud Engineer,terraform,Cloud / BI / Dev Tool,1607,6
+Cloud Engineer,kubernetes,Cloud / BI / Dev Tool,1554,7
+Cloud Engineer,java,Programming Language,1217,8
+Cloud Engineer,gcp,Cloud / BI / Dev Tool,1200,9
+Cloud Engineer,docker,Cloud / BI / Dev Tool,1152,10
+Data Analyst,sql,Programming Language,92422,1
+Data Analyst,excel,Cloud / BI / Dev Tool,66858,2
+Data Analyst,python,Programming Language,57186,3
+Data Analyst,tableau,Cloud / BI / Dev Tool,46453,4
+Data Analyst,power bi,Cloud / BI / Dev Tool,39378,5
+Data Analyst,r,Programming Language,29995,6
+Data Analyst,sas,Programming Language,27996,7
+Data Analyst,powerpoint,Cloud / BI / Dev Tool,13822,8
+Data Analyst,word,Cloud / BI / Dev Tool,13562,9
+Data Analyst,sap,Cloud / BI / Dev Tool,11280,10
+Data Engineer,sql,Programming Language,113118,1
+Data Engineer,python,Programming Language,108013,2
+Data Engineer,aws,Cloud / BI / Dev Tool,62046,3
+Data Engineer,azure,Cloud / BI / Dev Tool,60673,4
+Data Engineer,spark,Framework / Library,53654,5
+Data Engineer,java,Programming Language,35557,6
+Data Engineer,kafka,Framework / Library,29071,7
+Data Engineer,hadoop,Framework / Library,28815,8
+Data Engineer,scala,Programming Language,28715,9
+Data Engineer,databricks,Cloud / BI / Dev Tool,27476,10
+Data Scientist,python,Programming Language,113700,1
+Data Scientist,sql,Programming Language,78978,2
+Data Scientist,r,Programming Language,59560,3
+Data Scientist,sas,Programming Language,29530,4
+Data Scientist,tableau,Cloud / BI / Dev Tool,29443,5
+Data Scientist,aws,Cloud / BI / Dev Tool,26255,6
+Data Scientist,spark,Framework / Library,24285,7
+Data Scientist,azure,Cloud / BI / Dev Tool,21664,8
+Data Scientist,tensorflow,Framework / Library,19153,9
+Data Scientist,excel,Cloud / BI / Dev Tool,17545,10
+Machine Learning Engineer,python,Programming Language,9677,1
+Machine Learning Engineer,pytorch,Framework / Library,4388,2
+Machine Learning Engineer,tensorflow,Framework / Library,4302,3
+Machine Learning Engineer,aws,Cloud / BI / Dev Tool,3781,4
+Machine Learning Engineer,sql,Programming Language,3487,5
+Machine Learning Engineer,azure,Cloud / BI / Dev Tool,2729,6
+Machine Learning Engineer,spark,Framework / Library,2713,7
+Machine Learning Engineer,docker,Cloud / BI / Dev Tool,2663,8
+Machine Learning Engineer,java,Programming Language,2347,9
+Machine Learning Engineer,kubernetes,Cloud / BI / Dev Tool,2308,10
+Senior Data Analyst,sql,Programming Language,17708,1
+Senior Data Analyst,python,Programming Language,11050,2
+Senior Data Analyst,tableau,Cloud / BI / Dev Tool,9988,3
+Senior Data Analyst,excel,Cloud / BI / Dev Tool,8288,4
+Senior Data Analyst,r,Programming Language,6234,5
+Senior Data Analyst,power bi,Cloud / BI / Dev Tool,6004,6
+Senior Data Analyst,sas,Programming Language,5518,7
+Senior Data Analyst,azure,Cloud / BI / Dev Tool,2273,8
+Senior Data Analyst,powerpoint,Cloud / BI / Dev Tool,2147,9
+Senior Data Analyst,aws,Cloud / BI / Dev Tool,2127,10
+Senior Data Engineer,python,Programming Language,28884,1
+Senior Data Engineer,sql,Programming Language,28593,2
+Senior Data Engineer,aws,Cloud / BI / Dev Tool,19332,3
+Senior Data Engineer,azure,Cloud / BI / Dev Tool,16176,4
+Senior Data Engineer,spark,Framework / Library,16045,5
+Senior Data Engineer,java,Programming Language,10126,6
+Senior Data Engineer,kafka,Framework / Library,9677,7
+Senior Data Engineer,snowflake,Database,9100,8
+Senior Data Engineer,airflow,Framework / Library,8694,9
+Senior Data Engineer,scala,Programming Language,8616,10
+Senior Data Scientist,python,Programming Language,25914,1
+Senior Data Scientist,sql,Programming Language,18604,2
+Senior Data Scientist,r,Programming Language,12724,3
+Senior Data Scientist,aws,Cloud / BI / Dev Tool,7448,4
+Senior Data Scientist,spark,Framework / Library,6616,5
+Senior Data Scientist,sas,Programming Language,6266,6
+Senior Data Scientist,tableau,Cloud / BI / Dev Tool,5943,7
+Senior Data Scientist,azure,Cloud / BI / Dev Tool,5518,8
+Senior Data Scientist,tensorflow,Framework / Library,5047,9
+Senior Data Scientist,pytorch,Framework / Library,4374,10
+Software Engineer,python,Programming Language,15254,1
+Software Engineer,sql,Programming Language,12339,2
+Software Engineer,aws,Cloud / BI / Dev Tool,10446,3
+Software Engineer,java,Programming Language,9859,4
+Software Engineer,azure,Cloud / BI / Dev Tool,7103,5
+Software Engineer,kubernetes,Cloud / BI / Dev Tool,6624,6
+Software Engineer,docker,Cloud / BI / Dev Tool,6314,7
+Software Engineer,linux,Cloud / BI / Dev Tool,5537,8
+Software Engineer,javascript,Programming Language,5025,9
+Software Engineer,git,Cloud / BI / Dev Tool,4650,10

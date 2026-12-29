@@ -1,0 +1,6 @@
+Model,Engine,MAE,RMSE,R2,Spearman,Top10_Overlap
+Naive Persistence,Baseline,0.0746,0.1218,0.9996,0.9962,10.0
+3-Month Moving Average,Baseline,0.1146,0.2395,0.9985,0.9967,10.0
+Per-Skill Linear Trend,Baseline,0.1204,0.2431,0.9984,0.9958,10.0
+Ridge Autoregression,Scikit-learn,0.0813,0.1456,0.9994,0.9967,10.0
+Random Forest Regressor,Scikit-learn,0.2358,0.6352,0.9892,0.9831,10.0

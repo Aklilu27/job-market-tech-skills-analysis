@@ -1,0 +1,4 @@
+Model,Engine,MAE,MSE,RMSE,R2
+Linear Regression,Spark MLlib,31197.55,1746768641.46,41794.36,0.2334
+Decision Tree Regressor,Spark MLlib,31597.25,1807038310.94,42509.27,0.207
+Random Forest Regressor,Spark MLlib,30808.58,1707236535.87,41318.72,0.2508

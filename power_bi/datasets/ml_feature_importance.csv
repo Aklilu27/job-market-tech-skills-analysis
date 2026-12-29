@@ -1,0 +1,21 @@
+feature,importance,importance_pct
+job_title_short_Data Analyst,0.4299631006246926,43.0
+skill_count,0.08392778851550975,8.39
+job_title_short_Business Analyst,0.06008704581118728,6.01
+schedule_grp_Other,0.04589997579954006,4.59
+job_title_short_Senior Data Scientist,0.03374692964038851,3.37
+country_grp_United States,0.03315918154326714,3.32
+has_python,0.028133824667825682,2.81
+has_sql,0.02664723197172972,2.66
+has_spark,0.02366506059179727,2.37
+job_title_short_Senior Data Engineer,0.021843803086319204,2.18
+is_remote,0.019963696838177728,2.0
+has_power_bi,0.017017953787096692,1.7
+has_aws,0.01597992375958419,1.6
+schedule_grp_Full-time,0.015807088911971395,1.58
+job_title_short_Senior Data Analyst,0.014944811534891847,1.49
+no_degree,0.014526646970573086,1.45
+schedule_grp_Contractor,0.013452043921481574,1.35
+has_tableau,0.012827687520552132,1.28
+has_kafka,0.010896026492130518,1.09
+country_grp_Sudan,0.010185741138668936,1.02

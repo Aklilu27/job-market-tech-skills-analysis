@@ -1,0 +1,25 @@
+skill,skill_category,mention_count,avg_salary_usd,pct_of_all_jobs
+aws,Cloud / BI / Dev Tool,145377,130481.25,18.5
+azure,Cloud / BI / Dev Tool,132525,125510.22,16.87
+tableau,Cloud / BI / Dev Tool,127207,110553.07,16.19
+excel,Cloud / BI / Dev Tool,127011,91902.1,16.17
+power bi,Cloud / BI / Dev Tool,98141,102807.87,12.49
+databricks,Cloud / BI / Dev Tool,53179,128450.09,6.77
+gcp,Cloud / BI / Dev Tool,50725,128406.17,6.46
+git,Cloud / BI / Dev Tool,50223,124479.12,6.39
+docker,Cloud / BI / Dev Tool,41712,126267.93,5.31
+kubernetes,Cloud / BI / Dev Tool,37348,134994.21,4.75
+linux,Cloud / BI / Dev Tool,30707,122708.68,3.91
+word,Cloud / BI / Dev Tool,30571,91014.71,3.89
+sap,Cloud / BI / Dev Tool,29116,99127.76,3.71
+powerpoint,Cloud / BI / Dev Tool,28558,94023.93,3.63
+jira,Cloud / BI / Dev Tool,23490,118733.47,2.99
+terraform,Cloud / BI / Dev Tool,20406,130302.81,2.6
+looker,Cloud / BI / Dev Tool,19970,124994.32,2.54
+github,Cloud / BI / Dev Tool,19953,120560.22,2.54
+jenkins,Cloud / BI / Dev Tool,19805,122963.19,2.52
+ssis,Cloud / BI / Dev Tool,18792,113213.46,2.39
+qlik,Cloud / BI / Dev Tool,16910,108740.92,2.15
+alteryx,Cloud / BI / Dev Tool,12297,107063.1,1.57
+gitlab,Cloud / BI / Dev Tool,9446,122766.98,1.2
+ssrs,Cloud / BI / Dev Tool,9264,104506.59,1.18

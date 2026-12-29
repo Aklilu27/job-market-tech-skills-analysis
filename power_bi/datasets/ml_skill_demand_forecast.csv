@@ -1,0 +1,181 @@
+skill,skill_category,month,series_type,demand_share_pct,month_index
+python,Programming Language,2023-01,Actual,48.887,1
+python,Programming Language,2023-02,Actual,49.465,2
+python,Programming Language,2023-03,Actual,49.924,3
+python,Programming Language,2023-04,Actual,48.447,4
+python,Programming Language,2023-05,Actual,51.642,5
+python,Programming Language,2023-06,Actual,50.698,6
+python,Programming Language,2023-07,Actual,49.013,7
+python,Programming Language,2023-08,Actual,48.211,8
+python,Programming Language,2023-09,Actual,45.889,9
+python,Programming Language,2023-10,Actual,45.931,10
+python,Programming Language,2023-11,Actual,46.725,11
+python,Programming Language,2023-12,Actual,47.385,12
+python,Programming Language,2024-01,Forecast,46.957,13
+python,Programming Language,2024-02,Forecast,46.66,14
+python,Programming Language,2024-03,Forecast,46.33,15
+python,Programming Language,2024-04,Forecast,46.055,16
+python,Programming Language,2024-05,Forecast,45.807,17
+python,Programming Language,2024-06,Forecast,45.588,18
+sql,Programming Language,2023-01,Actual,49.852,1
+sql,Programming Language,2023-02,Actual,50.668,2
+sql,Programming Language,2023-03,Actual,50.383,3
+sql,Programming Language,2023-04,Actual,49.423,4
+sql,Programming Language,2023-05,Actual,52.003,5
+sql,Programming Language,2023-06,Actual,51.437,6
+sql,Programming Language,2023-07,Actual,49.973,7
+sql,Programming Language,2023-08,Actual,48.835,8
+sql,Programming Language,2023-09,Actual,46.387,9
+sql,Programming Language,2023-10,Actual,46.161,10
+sql,Programming Language,2023-11,Actual,46.336,11
+sql,Programming Language,2023-12,Actual,46.376,12
+sql,Programming Language,2024-01,Forecast,46.264,13
+sql,Programming Language,2024-02,Forecast,46.136,14
+sql,Programming Language,2024-03,Forecast,45.99,15
+sql,Programming Language,2024-04,Forecast,45.84,16
+sql,Programming Language,2024-05,Forecast,45.69,17
+sql,Programming Language,2024-06,Forecast,45.541,18
+aws,Cloud / BI / Dev Tool,2023-01,Actual,18.302,1
+aws,Cloud / BI / Dev Tool,2023-02,Actual,18.923,2
+aws,Cloud / BI / Dev Tool,2023-03,Actual,19.443,3
+aws,Cloud / BI / Dev Tool,2023-04,Actual,18.493,4
+aws,Cloud / BI / Dev Tool,2023-05,Actual,19.95,5
+aws,Cloud / BI / Dev Tool,2023-06,Actual,19.1,6
+aws,Cloud / BI / Dev Tool,2023-07,Actual,18.845,7
+aws,Cloud / BI / Dev Tool,2023-08,Actual,18.387,8
+aws,Cloud / BI / Dev Tool,2023-09,Actual,17.535,9
+aws,Cloud / BI / Dev Tool,2023-10,Actual,17.473,10
+aws,Cloud / BI / Dev Tool,2023-11,Actual,17.749,11
+aws,Cloud / BI / Dev Tool,2023-12,Actual,18.237,12
+aws,Cloud / BI / Dev Tool,2024-01,Forecast,18.021,13
+aws,Cloud / BI / Dev Tool,2024-02,Forecast,17.902,14
+aws,Cloud / BI / Dev Tool,2024-03,Forecast,17.753,15
+aws,Cloud / BI / Dev Tool,2024-04,Forecast,17.634,16
+aws,Cloud / BI / Dev Tool,2024-05,Forecast,17.528,17
+aws,Cloud / BI / Dev Tool,2024-06,Forecast,17.435,18
+azure,Cloud / BI / Dev Tool,2023-01,Actual,16.756,1
+azure,Cloud / BI / Dev Tool,2023-02,Actual,17.211,2
+azure,Cloud / BI / Dev Tool,2023-03,Actual,17.405,3
+azure,Cloud / BI / Dev Tool,2023-04,Actual,16.78,4
+azure,Cloud / BI / Dev Tool,2023-05,Actual,17.487,5
+azure,Cloud / BI / Dev Tool,2023-06,Actual,17.531,6
+azure,Cloud / BI / Dev Tool,2023-07,Actual,17.188,7
+azure,Cloud / BI / Dev Tool,2023-08,Actual,16.226,8
+azure,Cloud / BI / Dev Tool,2023-09,Actual,16.393,9
+azure,Cloud / BI / Dev Tool,2023-10,Actual,16.401,10
+azure,Cloud / BI / Dev Tool,2023-11,Actual,16.573,11
+azure,Cloud / BI / Dev Tool,2023-12,Actual,16.764,12
+azure,Cloud / BI / Dev Tool,2024-01,Forecast,16.547,13
+azure,Cloud / BI / Dev Tool,2024-02,Forecast,16.399,14
+azure,Cloud / BI / Dev Tool,2024-03,Forecast,16.248,15
+azure,Cloud / BI / Dev Tool,2024-04,Forecast,16.126,16
+azure,Cloud / BI / Dev Tool,2024-05,Forecast,16.021,17
+azure,Cloud / BI / Dev Tool,2024-06,Forecast,15.93,18
+r,Programming Language,2023-01,Actual,17.805,1
+r,Programming Language,2023-02,Actual,17.48,2
+r,Programming Language,2023-03,Actual,17.725,3
+r,Programming Language,2023-04,Actual,16.923,4
+r,Programming Language,2023-05,Actual,17.925,5
+r,Programming Language,2023-06,Actual,17.575,6
+r,Programming Language,2023-07,Actual,16.924,7
+r,Programming Language,2023-08,Actual,17.349,8
+r,Programming Language,2023-09,Actual,14.831,9
+r,Programming Language,2023-10,Actual,15.0,10
+r,Programming Language,2023-11,Actual,14.981,11
+r,Programming Language,2023-12,Actual,14.862,12
+r,Programming Language,2024-01,Forecast,15.011,13
+r,Programming Language,2024-02,Forecast,15.079,14
+r,Programming Language,2024-03,Forecast,15.133,15
+r,Programming Language,2024-04,Forecast,15.154,16
+r,Programming Language,2024-05,Forecast,15.157,17
+r,Programming Language,2024-06,Forecast,15.146,18
+excel,Cloud / BI / Dev Tool,2023-01,Actual,16.432,1
+excel,Cloud / BI / Dev Tool,2023-02,Actual,16.62,2
+excel,Cloud / BI / Dev Tool,2023-03,Actual,16.458,3
+excel,Cloud / BI / Dev Tool,2023-04,Actual,16.787,4
+excel,Cloud / BI / Dev Tool,2023-05,Actual,16.268,5
+excel,Cloud / BI / Dev Tool,2023-06,Actual,16.888,6
+excel,Cloud / BI / Dev Tool,2023-07,Actual,16.153,7
+excel,Cloud / BI / Dev Tool,2023-08,Actual,16.717,8
+excel,Cloud / BI / Dev Tool,2023-09,Actual,15.474,9
+excel,Cloud / BI / Dev Tool,2023-10,Actual,15.776,10
+excel,Cloud / BI / Dev Tool,2023-11,Actual,15.08,11
+excel,Cloud / BI / Dev Tool,2023-12,Actual,15.059,12
+excel,Cloud / BI / Dev Tool,2024-01,Forecast,15.023,13
+excel,Cloud / BI / Dev Tool,2024-02,Forecast,15.018,14
+excel,Cloud / BI / Dev Tool,2024-03,Forecast,14.996,15
+excel,Cloud / BI / Dev Tool,2024-04,Forecast,14.968,16
+excel,Cloud / BI / Dev Tool,2024-05,Forecast,14.933,17
+excel,Cloud / BI / Dev Tool,2024-06,Forecast,14.895,18
+tableau,Cloud / BI / Dev Tool,2023-01,Actual,16.124,1
+tableau,Cloud / BI / Dev Tool,2023-02,Actual,17.046,2
+tableau,Cloud / BI / Dev Tool,2023-03,Actual,16.965,3
+tableau,Cloud / BI / Dev Tool,2023-04,Actual,16.578,4
+tableau,Cloud / BI / Dev Tool,2023-05,Actual,17.727,5
+tableau,Cloud / BI / Dev Tool,2023-06,Actual,17.175,6
+tableau,Cloud / BI / Dev Tool,2023-07,Actual,16.868,7
+tableau,Cloud / BI / Dev Tool,2023-08,Actual,16.631,8
+tableau,Cloud / BI / Dev Tool,2023-09,Actual,14.985,9
+tableau,Cloud / BI / Dev Tool,2023-10,Actual,14.925,10
+tableau,Cloud / BI / Dev Tool,2023-11,Actual,14.596,11
+tableau,Cloud / BI / Dev Tool,2023-12,Actual,14.823,12
+tableau,Cloud / BI / Dev Tool,2024-01,Forecast,14.856,13
+tableau,Cloud / BI / Dev Tool,2024-02,Forecast,14.906,14
+tableau,Cloud / BI / Dev Tool,2024-03,Forecast,14.915,15
+tableau,Cloud / BI / Dev Tool,2024-04,Forecast,14.911,16
+tableau,Cloud / BI / Dev Tool,2024-05,Forecast,14.893,17
+tableau,Cloud / BI / Dev Tool,2024-06,Forecast,14.867,18
+spark,Framework / Library,2023-01,Actual,15.579,1
+spark,Framework / Library,2023-02,Actual,15.75,2
+spark,Framework / Library,2023-03,Actual,15.598,3
+spark,Framework / Library,2023-04,Actual,14.677,4
+spark,Framework / Library,2023-05,Actual,15.888,5
+spark,Framework / Library,2023-06,Actual,15.803,6
+spark,Framework / Library,2023-07,Actual,14.246,7
+spark,Framework / Library,2023-08,Actual,14.016,8
+spark,Framework / Library,2023-09,Actual,13.443,9
+spark,Framework / Library,2023-10,Actual,13.098,10
+spark,Framework / Library,2023-11,Actual,13.316,11
+spark,Framework / Library,2023-12,Actual,13.489,12
+spark,Framework / Library,2024-01,Forecast,13.516,13
+spark,Framework / Library,2024-02,Forecast,13.527,14
+spark,Framework / Library,2024-03,Forecast,13.515,15
+spark,Framework / Library,2024-04,Forecast,13.493,16
+spark,Framework / Library,2024-05,Forecast,13.464,17
+spark,Framework / Library,2024-06,Forecast,13.432,18
+power bi,Cloud / BI / Dev Tool,2023-01,Actual,11.61,1
+power bi,Cloud / BI / Dev Tool,2023-02,Actual,12.441,2
+power bi,Cloud / BI / Dev Tool,2023-03,Actual,12.278,3
+power bi,Cloud / BI / Dev Tool,2023-04,Actual,12.383,4
+power bi,Cloud / BI / Dev Tool,2023-05,Actual,13.184,5
+power bi,Cloud / BI / Dev Tool,2023-06,Actual,13.457,6
+power bi,Cloud / BI / Dev Tool,2023-07,Actual,13.33,7
+power bi,Cloud / BI / Dev Tool,2023-08,Actual,12.574,8
+power bi,Cloud / BI / Dev Tool,2023-09,Actual,12.452,9
+power bi,Cloud / BI / Dev Tool,2023-10,Actual,12.36,10
+power bi,Cloud / BI / Dev Tool,2023-11,Actual,11.967,11
+power bi,Cloud / BI / Dev Tool,2023-12,Actual,12.398,12
+power bi,Cloud / BI / Dev Tool,2024-01,Forecast,12.194,13
+power bi,Cloud / BI / Dev Tool,2024-02,Forecast,12.118,14
+power bi,Cloud / BI / Dev Tool,2024-03,Forecast,12.008,15
+power bi,Cloud / BI / Dev Tool,2024-04,Forecast,11.925,16
+power bi,Cloud / BI / Dev Tool,2024-05,Forecast,11.85,17
+power bi,Cloud / BI / Dev Tool,2024-06,Forecast,11.786,18
+java,Programming Language,2023-01,Actual,11.377,1
+java,Programming Language,2023-02,Actual,11.626,2
+java,Programming Language,2023-03,Actual,11.938,3
+java,Programming Language,2023-04,Actual,11.593,4
+java,Programming Language,2023-05,Actual,11.524,5
+java,Programming Language,2023-06,Actual,11.183,6
+java,Programming Language,2023-07,Actual,10.689,7
+java,Programming Language,2023-08,Actual,10.562,8
+java,Programming Language,2023-09,Actual,9.816,9
+java,Programming Language,2023-10,Actual,9.95,10
+java,Programming Language,2023-11,Actual,10.192,11
+java,Programming Language,2023-12,Actual,10.222,12
+java,Programming Language,2024-01,Forecast,10.219,13
+java,Programming Language,2024-02,Forecast,10.197,14
+java,Programming Language,2024-03,Forecast,10.169,15
+java,Programming Language,2024-04,Forecast,10.138,16
+java,Programming Language,2024-05,Forecast,10.106,17
+java,Programming Language,2024-06,Forecast,10.074,18

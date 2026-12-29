@@ -1,0 +1,5 @@
+query_topic,repo_count,total_stars,median_stars
+big_data,29,81574,1559.0
+machine_learning,23,2001726,76613.0
+python,30,1109444,29807.5
+sql_data,26,387835,9595.5

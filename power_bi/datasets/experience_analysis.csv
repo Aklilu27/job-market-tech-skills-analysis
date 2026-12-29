@@ -1,0 +1,131 @@
+job_schedule_type,job_no_degree_mention,job_work_from_home,job_count,avg_salary_usd
+Full-time,False,False,448706,117907.46
+Full-time,True,False,196957,105021.05
+Full-time,False,True,38646,129513.75
+Full-time,True,True,17329,124316.63
+Contractor,False,False,16736,116533.23
+Contractor,True,False,10889,111301.32
+Internship,False,False,7834,66015.55
+Not Specified,False,False,7544,81989.88
+Contractor,False,True,4666,117073.86
+Full-time and Part-time,False,False,4567,96863.64
+Part-time,False,False,4193,74226.09
+Not Specified,True,False,3823,87501.11
+Contractor,True,True,2500,108349.48
+Part-time,True,False,2093,82840.65
+Full-time and Internship,False,False,2075,61815.0
+Full-time and Temp work,False,False,1363,97500.81
+Full-time and Part-time,True,False,1245,77718.29
+Temp work,False,False,1197,79931.72
+Full-time and Contractor,False,False,1112,109583.45
+Part-time,False,True,889,113699.56
+Full-time and Temp work,True,False,873,107920.8
+Temp work,True,False,868,83567.45
+Contractor and Temp work,False,False,803,118733.78
+Not Specified,False,True,737,129950.22
+Part-time,True,True,701,79405.49
+Full-time and Contractor,True,False,681,105019.46
+Internship,False,True,609,64267.56
+Contractor and Temp work,True,False,602,118251.08
+Contractor and Temp work,False,True,578,102932.1
+Not Specified,True,True,561,115180.0
+Full-time and Part-time,False,True,342,75443.14
+Full-time and Contractor,False,True,328,130256.19
+Contractor and Temp work,True,True,300,100532.04
+Internship,True,False,284,
+"Full-time, Part-time, and Internship",False,False,214,77878.92
+Full-time and Internship,False,True,207,83498.25
+Full-time and Temp work,False,True,206,102202.0
+Part-time and Internship,False,False,204,35620.0
+Temp work and Internship,False,False,194,43940.0
+Full-time and Contractor,True,True,170,108577.14
+Full-time and Temp work,True,True,161,133775.0
+"Full-time, Temp work, and Internship",False,False,136,55229.0
+Full-time and Part-time,True,True,131,59832.94
+"Full-time, Part-time, and Temp work",False,False,87,100282.72
+"Full-time, Contractor, and Temp work",True,False,84,96096.0
+"Full-time, Contractor, and Temp work",False,False,74,93975.99
+Part-time and Temp work,False,False,65,97760.0
+Temp work,False,True,64,87453.6
+"Full-time, Part-time, and Contractor",True,False,59,92684.4
+Pekerjaan tetap,False,False,59,
+Full-time and Internship,True,False,56,
+Part-time and Contractor,True,True,49,72700.0
+"Full-time, Part-time, and Internship",False,True,47,66884.03
+Part-time and Contractor,True,False,46,60734.0
+Temp work,True,True,40,124430.0
+"Full-time, Temp work, and Internship",False,True,35,
+Part-time and Contractor,False,False,35,87880.0
+Contractor and Internship,False,False,34,
+"Full-time, Part-time, and Temp work",True,False,33,55388.32
+"Full-time, Part-time, and Contractor",False,False,33,117323.4
+Part-time and Temp work,True,False,30,
+Part-time and Contractor,False,True,30,123960.2
+Part-time and Internship,False,True,29,47840.0
+Full-time and Per diem,False,False,27,68249.13
+"Full-time, Contractor, and Internship",False,False,25,62267.4
+Part-time and Internship,True,False,22,
+Volunteer,False,False,21,
+"Full-time, Contractor, and Temp work",True,True,20,95333.33
+"Full-time, Part-time, and Contractor",False,True,20,98500.7
+"Full-time, Contractor, and Temp work",False,True,16,87100.0
+Volunteer,False,True,15,
+Internship,True,True,15,
+Per diem,True,False,13,
+Part-time and Full-time,True,False,12,
+Volunteer,True,False,11,
+"Part-time, Temp work, and Internship",False,True,11,
+Full-time and Per diem,True,False,11,
+Temp work and Internship,False,True,11,
+Part-time and Temp work,True,True,9,
+"Full-time, Part-time, and Contractor",True,True,7,62400.0
+Part-time and Temp work,False,True,7,
+"Part-time, Contractor, and Temp work",False,True,7,104520.0
+Per diem,False,False,7,
+Part-time and Full-time,False,False,6,126000.0
+"Full-time, Part-time, and Temp work",False,True,6,
+Contractor and Internship,False,True,6,
+"Part-time, Contractor, and Temp work",False,False,5,320000.0
+Temp work and Internship,True,False,5,
+"Full-time, Part-time, and Temp work",True,True,5,81723.2
+"Part-time, Contractor, and Temp work",True,False,5,
+Volunteer,True,True,4,
+"Full-time, Contractor, and Internship",False,True,3,
+Full-time and Volunteer,False,False,3,
+Kontraktor,False,False,3,
+Internship and Full-time,False,False,3,94700.0
+Full-time and Volunteer,False,True,3,
+Full-time and Per diem,True,True,3,
+Contractor and Part-time,True,False,3,
+Part-time and Per diem,False,False,3,
+Contractor and Per diem,False,False,3,
+"Contractor, Temp work, and Internship",False,False,3,
+"Full-time, Part-time, and Internship",True,False,3,
+"Full-time, Temp work, and Per diem",True,False,2,
+"Part-time, Contractor, and Temp work",True,True,2,20800.0
+Part-time and Volunteer,False,False,2,
+Full-time and Internship,True,True,2,
+"Full-time, Contractor, and Volunteer",True,True,2,
+"Full-time, Part-time, and Volunteer",False,False,2,59280.0
+"Full-time, Temp work, and Internship",True,False,2,
+Full-time and Volunteer,True,True,1,
+Part-time and Per diem,True,True,1,
+"Full-time, Contractor, and Internship",True,False,1,
+"Full-time, Temp work, and Per diem",False,False,1,
+"Part-time, Contractor, and Internship",False,False,1,
+"Part-time, Internship, and Volunteer",False,False,1,
+Temp work and Internship,True,True,1,
+Contractor and Per diem,True,True,1,
+"Temp work, Full-time, and Part-time",False,False,1,
+Full-time and Volunteer,True,False,1,
+Contractor and Full-time,True,False,1,
+Part-time and Per diem,False,True,1,
+Temp work and Full-time,False,False,1,
+Contractor and Internship,True,False,1,
+Internship and Per diem,False,False,1,
+"Full-time, Part-time, and Per diem",False,False,1,48391.2
+Internship and Volunteer,False,False,1,
+Part-time and Full-time,True,True,1,
+Full-time and Per diem,False,True,1,
+Contractor and Full-time,True,True,1,
+"Part-time, Temp work, and Internship",False,False,1,

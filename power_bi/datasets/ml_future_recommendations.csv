@@ -1,0 +1,31 @@
+job_title_short,added_skill,baseline_salary_usd,predicted_salary_usd,estimated_uplift_usd
+Data Analyst,spark,81617.75,99897.96,18280.21
+Data Analyst,aws,81617.75,94871.96,13254.21
+Data Analyst,python,81617.75,94637.89,13020.14
+Data Analyst,sql,81617.75,88047.67,6429.92
+Data Analyst,tableau,81617.75,86383.0,4765.25
+Data Analyst,azure,81617.75,85908.33,4290.58
+Data Engineer,spark,124751.67,135540.7,10789.03
+Data Engineer,python,124751.67,130709.35,5957.68
+Data Engineer,aws,124751.67,125559.19,807.52
+Data Engineer,azure,124751.67,124652.72,-98.95
+Data Engineer,sql,124751.67,124457.87,-293.8
+Data Engineer,tableau,124751.67,124202.33,-549.34
+Data Scientist,spark,125215.52,137318.02,12102.5
+Data Scientist,python,125215.52,131675.88,6460.36
+Data Scientist,azure,125215.52,126505.15,1289.63
+Data Scientist,sql,125215.52,125848.95,633.43
+Data Scientist,aws,125215.52,125424.87,209.35
+Data Scientist,tableau,125215.52,124973.53,-241.99
+Machine Learning Engineer,spark,121954.22,135445.08,13490.86
+Machine Learning Engineer,python,121954.22,128860.93,6906.71
+Machine Learning Engineer,aws,121954.22,123624.47,1670.25
+Machine Learning Engineer,sql,121954.22,121954.22,0.0
+Machine Learning Engineer,azure,121954.22,121855.28,-98.94
+Machine Learning Engineer,tableau,121954.22,120982.41,-971.81
+Software Engineer,spark,120671.45,134078.61,13407.16
+Software Engineer,python,120671.45,128860.93,8189.48
+Software Engineer,aws,120671.45,121647.09,975.64
+Software Engineer,azure,120671.45,120572.51,-98.94
+Software Engineer,sql,120671.45,120205.25,-466.2
+Software Engineer,tableau,120671.45,119699.63,-971.82

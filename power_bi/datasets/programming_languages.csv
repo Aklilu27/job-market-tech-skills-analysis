@@ -1,0 +1,23 @@
+skill,skill_category,mention_count,avg_salary_usd,pct_of_all_jobs
+sql,Programming Language,384822,118853.67,48.98
+python,Programming Language,380883,125541.83,48.48
+r,Programming Language,130884,118990.86,16.66
+java,Programming Language,85607,129200.45,10.9
+sas,Programming Language,83396,105523.97,10.62
+scala,Programming Language,56883,137908.27,7.24
+go,Programming Language,38633,120720.39,4.92
+javascript,Programming Language,25207,108053.71,3.21
+c++,Programming Language,21404,124370.96,2.72
+c#,Programming Language,16787,118836.92,2.14
+vba,Programming Language,12692,96930.79,1.62
+matlab,Programming Language,11903,116038.92,1.52
+bash,Programming Language,9894,118419.51,1.26
+ruby,Programming Language,8784,125820.95,1.12
+powershell,Programming Language,7150,115229.82,0.91
+typescript,Programming Language,5132,128503.0,0.65
+perl,Programming Language,4708,122356.08,0.6
+php,Programming Language,4365,120707.07,0.56
+julia,Programming Language,2467,123475.58,0.31
+kotlin,Programming Language,2368,126895.49,0.3
+rust,Programming Language,1958,138692.78,0.25
+swift,Programming Language,1884,117173.25,0.24

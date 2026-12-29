@@ -1,0 +1,151 @@
+forecast_rank,skill,skill_category,share_2023_pct,share_q4_2023_pct,forecast_share_h1_2024_pct,forecast_share_jun_2024_pct,forecast_growth_pct,forecast_growth_pp,growth_rank,trend_label,recommended_top10
+1,python,Programming Language,48.481,46.68,46.233,45.588,-0.958,-0.447,41,Stable,Yes
+2,sql,Programming Language,48.982,46.291,45.91,45.541,-0.822,-0.381,39,Stable,Yes
+3,aws,Cloud / BI / Dev Tool,18.504,17.82,17.712,17.435,-0.604,-0.108,38,Stable,Yes
+4,azure,Cloud / BI / Dev Tool,16.868,16.579,16.212,15.93,-2.217,-0.368,61,Declining,Yes
+5,r,Programming Language,16.66,14.947,15.113,15.146,1.11,0.166,23,Stable,Yes
+6,excel,Cloud / BI / Dev Tool,16.167,15.305,14.972,14.895,-2.175,-0.333,59,Declining,Yes
+7,tableau,Cloud / BI / Dev Tool,16.192,14.781,14.891,14.867,0.746,0.11,24,Stable,Yes
+8,spark,Framework / Library,14.587,13.301,13.491,13.432,1.433,0.191,20,Stable,Yes
+9,power bi,Cloud / BI / Dev Tool,12.492,12.242,11.98,11.786,-2.138,-0.262,58,Declining,Yes
+10,java,Programming Language,10.896,10.121,10.151,10.074,0.29,0.029,32,Stable,Yes
+11,hadoop,Framework / Library,8.253,7.262,7.49,7.501,3.138,0.228,8,Rising,No
+12,snowflake,Database,7.002,6.862,6.759,6.629,-1.499,-0.103,45,Stable,No
+13,scala,Programming Language,7.24,6.563,6.711,6.668,2.264,0.149,12,Rising,No
+14,databricks,Cloud / BI / Dev Tool,6.769,6.773,6.556,6.42,-3.209,-0.217,70,Declining,No
+15,gcp,Cloud / BI / Dev Tool,6.457,6.176,6.069,6.0,-1.738,-0.107,52,Stable,No
+16,git,Cloud / BI / Dev Tool,6.393,5.966,5.878,5.853,-1.482,-0.088,44,Stable,No
+17,kafka,Framework / Library,6.355,5.616,5.817,5.805,3.58,0.201,5,Rising,No
+18,nosql,Database,5.736,5.377,5.497,5.397,2.219,0.119,14,Rising,No
+19,airflow,Framework / Library,5.76,5.569,5.463,5.386,-1.893,-0.105,55,Stable,No
+20,oracle,Database,5.755,5.483,5.34,5.299,-2.615,-0.143,64,Declining,No
+21,docker,Cloud / BI / Dev Tool,5.309,4.859,4.882,4.857,0.483,0.023,28,Stable,No
+22,sas,Programming Language,5.308,4.535,4.705,4.744,3.74,0.17,3,Rising,No
+23,sql server,Database,5.116,4.709,4.617,4.627,-1.955,-0.092,57,Stable,No
+24,go,Programming Language,4.917,4.469,4.481,4.471,0.28,0.012,33,Stable,No
+25,kubernetes,Cloud / BI / Dev Tool,4.754,4.337,4.421,4.378,1.929,0.084,18,Stable,No
+26,tensorflow,Framework / Library,4.225,4.279,4.123,4.008,-3.642,-0.156,74,Declining,No
+27,redshift,Database,4.252,4.151,4.078,3.994,-1.761,-0.073,53,Stable,No
+28,pyspark,Framework / Library,4.099,4.096,3.939,3.857,-3.815,-0.156,76,Declining,No
+29,pandas,Framework / Library,4.097,3.944,3.903,3.83,-1.047,-0.041,43,Stable,No
+30,flow,Other Technical Skill,4.066,3.822,3.762,3.73,-1.575,-0.06,48,Stable,No
+31,linux,Cloud / BI / Dev Tool,3.909,3.633,3.644,3.598,0.296,0.011,31,Stable,No
+32,sap,Cloud / BI / Dev Tool,3.706,3.578,3.514,3.453,-1.797,-0.064,54,Stable,No
+33,pytorch,Framework / Library,3.471,3.676,3.491,3.356,-5.051,-0.186,84,Declining,No
+34,word,Cloud / BI / Dev Tool,3.891,3.446,3.488,3.498,1.213,0.042,22,Stable,No
+35,powerpoint,Cloud / BI / Dev Tool,3.635,3.094,3.192,3.225,3.185,0.099,7,Rising,No
+36,mysql,Database,3.252,3.093,3.152,3.072,1.913,0.059,19,Stable,No
+37,javascript,Programming Language,3.208,3.136,3.056,2.991,-2.545,-0.08,63,Declining,No
+38,bigquery,Database,3.061,2.867,2.779,2.774,-3.061,-0.088,68,Declining,No
+39,jira,Cloud / BI / Dev Tool,2.99,2.766,2.742,2.724,-0.852,-0.024,40,Stable,No
+40,postgresql,Database,2.634,2.593,2.507,2.456,-3.333,-0.086,73,Declining,No
+41,c++,Programming Language,2.724,2.467,2.475,2.462,0.328,0.008,30,Stable,No
+42,numpy,Framework / Library,2.603,2.436,2.398,2.376,-1.545,-0.038,46,Stable,No
+43,scikit-learn,Framework / Library,2.554,2.478,2.375,2.343,-4.166,-0.103,79,Declining,No
+44,terraform,Cloud / BI / Dev Tool,2.597,2.442,2.369,2.357,-3.018,-0.074,66,Declining,No
+45,looker,Cloud / BI / Dev Tool,2.542,2.419,2.361,2.334,-2.383,-0.058,62,Declining,No
+46,github,Cloud / BI / Dev Tool,2.54,2.327,2.326,2.312,-0.044,-0.001,35,Stable,No
+47,shell,Other Technical Skill,2.365,2.204,2.266,2.21,2.817,0.062,11,Rising,No
+48,jenkins,Cloud / BI / Dev Tool,2.521,2.274,2.238,2.248,-1.598,-0.036,49,Stable,No
+49,mongodb,Database,2.314,2.054,2.098,2.091,2.178,0.045,16,Rising,No
+50,ssis,Cloud / BI / Dev Tool,2.392,2.033,2.078,2.106,2.232,0.045,13,Rising,No
+51,c#,Programming Language,2.137,1.898,1.953,1.935,2.914,0.055,9,Rising,No
+52,qlik,Cloud / BI / Dev Tool,2.152,1.762,1.925,1.93,9.236,0.163,1,Rising,No
+53,c,Other Technical Skill,1.998,1.935,1.836,1.814,-5.095,-0.099,85,Declining,No
+54,windows,Other Technical Skill,1.693,1.653,1.609,1.566,-2.692,-0.044,65,Declining,No
+55,cassandra,Database,1.579,1.418,1.469,1.443,3.607,0.051,4,Rising,No
+56,keras,Framework / Library,1.574,1.476,1.431,1.417,-3.04,-0.045,67,Declining,No
+57,matlab,Programming Language,1.515,1.407,1.417,1.386,0.737,0.01,25,Stable,No
+58,vba,Programming Language,1.615,1.375,1.405,1.419,2.203,0.03,15,Rising,No
+59,alteryx,Cloud / BI / Dev Tool,1.565,1.302,1.319,1.35,1.326,0.017,21,Stable,No
+60,unix,Other Technical Skill,1.488,1.342,1.3,1.307,-3.163,-0.042,69,Declining,No
+61,spss,Other Technical Skill,1.317,1.195,1.229,1.202,2.898,0.035,10,Rising,No
+62,confluence,Other Technical Skill,1.368,1.261,1.213,1.212,-3.738,-0.047,75,Declining,No
+63,bash,Programming Language,1.259,1.12,1.145,1.131,2.154,0.024,17,Rising,No
+64,react,Framework / Library,1.172,1.193,1.138,1.092,-4.592,-0.055,82,Declining,No
+65,elasticsearch,Database,1.265,1.105,1.112,1.115,0.676,0.007,27,Stable,No
+66,dax,Other Technical Skill,1.177,1.149,1.104,1.077,-3.951,-0.045,77,Declining,No
+67,jupyter,Other Technical Skill,1.196,1.081,1.083,1.072,0.209,0.002,34,Stable,No
+68,gitlab,Cloud / BI / Dev Tool,1.202,1.104,1.079,1.072,-2.209,-0.024,60,Declining,No
+69,matplotlib,Framework / Library,1.134,1.139,1.07,1.04,-6.104,-0.07,88,Declining,No
+70,outlook,Other Technical Skill,1.142,1.021,1.011,1.01,-1.031,-0.011,42,Stable,No
+71,ssrs,Cloud / BI / Dev Tool,1.179,1.023,1.003,1.018,-1.912,-0.02,56,Stable,No
+72,t-sql,Other Technical Skill,1.113,1.0,0.985,0.984,-1.55,-0.016,47,Stable,No
+73,sharepoint,Other Technical Skill,1.117,1.007,0.974,0.979,-3.268,-0.033,71,Declining,No
+74,html,Other Technical Skill,1.0,1.004,0.934,0.908,-7.004,-0.07,89,Declining,No
+75,express,Other Technical Skill,0.944,0.906,0.891,0.861,-1.668,-0.015,50,Stable,No
+76,ansible,Other Technical Skill,1.004,0.88,0.878,0.879,-0.281,-0.002,36,Stable,No
+77,spring,Framework / Library,0.92,0.909,0.843,0.824,-7.268,-0.066,90,Declining,No
+78,dynamodb,Database,0.889,0.881,0.83,0.806,-5.83,-0.051,87,Declining,No
+79,powershell,Programming Language,0.91,0.843,0.801,0.8,-4.976,-0.042,83,Declining,No
+80,gdpr,Other Technical Skill,0.902,0.86,0.788,0.789,-8.382,-0.072,93,Declining,No
+81,css,Other Technical Skill,0.734,0.76,0.679,0.657,-10.718,-0.081,95,Declining,No
+82,redis,Database,0.727,0.693,0.665,0.649,-3.967,-0.027,78,Declining,No
+83,typescript,Programming Language,0.653,0.69,0.637,0.6,-7.734,-0.053,92,Declining,No
+84,angular,Framework / Library,0.681,0.664,0.634,0.611,-4.484,-0.03,81,Declining,No
+85,sheets,Other Technical Skill,0.711,0.692,0.628,0.622,-9.177,-0.063,94,Declining,No
+86,microstrategy,Other Technical Skill,0.675,0.607,0.612,0.599,0.7,0.004,26,Stable,No
+87,cognos,Other Technical Skill,0.69,0.609,0.606,0.602,-0.506,-0.003,37,Stable,No
+88,bitbucket,Other Technical Skill,0.642,0.605,0.585,0.569,-3.289,-0.02,72,Declining,No
+89,mongo,Other Technical Skill,0.563,0.573,0.575,0.53,0.454,0.003,29,Stable,No
+90,splunk,Other Technical Skill,0.65,0.543,0.561,0.561,3.27,0.018,6,Rising,No
+91,visio,Other Technical Skill,0.675,0.516,0.555,0.57,7.518,0.039,2,Rising,No
+92,flask,Framework / Library,0.611,0.552,0.542,0.533,-1.706,-0.009,51,Stable,No
+93,perl,Programming Language,0.599,0.564,0.534,0.524,-5.28,-0.03,86,Declining,No
+94,db2,Other Technical Skill,0.572,0.532,0.509,0.499,-4.361,-0.023,80,Declining,No
+95,golang,Other Technical Skill,0.532,0.545,0.505,0.478,-7.471,-0.041,91,Declining,No
+96,ruby,Programming Language,0.559,0.508,0.5,0.488,-1.637,-0.008,,Stable,No
+97,php,Programming Language,0.556,0.526,0.49,0.482,-6.876,-0.036,,Declining,No
+98,django,Framework / Library,0.51,0.512,0.473,0.453,-7.628,-0.039,,Declining,No
+99,plotly,Framework / Library,0.534,0.462,0.464,0.459,0.378,0.002,,Stable,No
+100,seaborn,Framework / Library,0.477,0.514,0.444,0.424,-13.669,-0.07,,Declining,No
+101,chef,Other Technical Skill,0.473,0.466,0.424,0.412,-8.969,-0.042,,Declining,No
+102,spreadsheet,Other Technical Skill,0.465,0.427,0.407,0.4,-4.572,-0.02,,Declining,No
+103,neo4j,Database,0.476,0.425,0.392,0.398,-7.861,-0.033,,Declining,No
+104,aurora,Other Technical Skill,0.407,0.365,0.352,0.349,-3.473,-0.013,,Declining,No
+105,vmware,Other Technical Skill,0.354,0.386,0.335,0.313,-13.329,-0.051,,Declining,No
+106,node.js,Other Technical Skill,0.389,0.304,0.322,0.325,5.999,0.018,,Rising,No
+107,vue,Other Technical Skill,0.374,0.316,0.311,0.313,-1.362,-0.004,,Stable,No
+108,no-sql,Other Technical Skill,0.362,0.287,0.307,0.305,6.908,0.02,,Rising,No
+109,ms access,Other Technical Skill,0.366,0.311,0.306,0.305,-1.475,-0.005,,Stable,No
+110,graphql,Other Technical Skill,0.341,0.345,0.306,0.294,-11.283,-0.039,,Declining,No
+111,julia,Programming Language,0.314,0.292,0.281,0.27,-3.727,-0.011,,Declining,No
+112,slack,Other Technical Skill,0.329,0.303,0.28,0.275,-7.575,-0.023,,Declining,No
+113,nltk,Framework / Library,0.316,0.298,0.275,0.268,-7.565,-0.023,,Declining,No
+114,atlassian,Other Technical Skill,0.303,0.282,0.268,0.258,-4.922,-0.014,,Declining,No
+115,selenium,Other Technical Skill,0.292,0.315,0.268,0.253,-14.996,-0.047,,Declining,No
+116,kotlin,Programming Language,0.301,0.299,0.264,0.255,-11.889,-0.036,,Declining,No
+117,fastapi,Framework / Library,0.284,0.304,0.263,0.246,-13.708,-0.042,,Declining,No
+118,crystal,Other Technical Skill,0.317,0.309,0.261,0.263,-15.486,-0.048,,Declining,No
+119,visual basic,Other Technical Skill,0.282,0.272,0.245,0.239,-9.834,-0.027,,Declining,No
+120,opencv,Other Technical Skill,0.278,0.255,0.245,0.235,-4.047,-0.01,,Declining,No
+121,yarn,Other Technical Skill,0.276,0.257,0.24,0.233,-6.549,-0.017,,Declining,No
+122,node,Other Technical Skill,0.254,0.266,0.227,0.217,-14.458,-0.038,,Declining,No
+123,rust,Programming Language,0.249,0.254,0.222,0.212,-12.271,-0.031,,Declining,No
+124,assembly,Other Technical Skill,0.244,0.254,0.22,0.208,-13.179,-0.033,,Declining,No
+125,phoenix,Other Technical Skill,0.227,0.25,0.213,0.196,-14.665,-0.037,,Declining,No
+126,swift,Programming Language,0.24,0.254,0.213,0.203,-16.453,-0.042,,Declining,No
+127,zoom,Other Technical Skill,0.241,0.237,0.212,0.202,-10.527,-0.025,,Declining,No
+128,notion,Other Technical Skill,0.229,0.232,0.212,0.198,-8.649,-0.02,,Declining,No
+129,unity,Other Technical Skill,0.215,0.224,0.195,0.183,-13.01,-0.029,,Declining,No
+130,puppet,Other Technical Skill,0.219,0.212,0.188,0.182,-11.245,-0.024,,Declining,No
+131,terminal,Other Technical Skill,0.213,0.186,0.184,0.178,-1.22,-0.002,,Stable,No
+132,ibm cloud,Other Technical Skill,0.215,0.232,0.182,0.176,-21.432,-0.05,,Declining,No
+133,jquery,Other Technical Skill,0.191,0.179,0.16,0.156,-10.606,-0.019,,Declining,No
+134,unify,Other Technical Skill,0.167,0.175,0.147,0.139,-16.016,-0.028,,Declining,No
+135,ubuntu,Other Technical Skill,0.158,0.19,0.139,0.132,-26.889,-0.051,,Declining,No
+136,ggplot2,Other Technical Skill,0.164,0.135,0.137,0.133,1.138,0.002,,Stable,No
+137,asp.net,Other Technical Skill,0.156,0.137,0.13,0.126,-5.127,-0.007,,Declining,No
+138,svn,Other Technical Skill,0.152,0.121,0.127,0.123,4.835,0.006,,Rising,No
+139,mariadb,Database,0.144,0.144,0.123,0.117,-14.969,-0.022,,Declining,No
+140,mxnet,Other Technical Skill,0.146,0.147,0.119,0.117,-18.885,-0.028,,Declining,No
+141,firebase,Other Technical Skill,0.141,0.134,0.119,0.115,-10.749,-0.014,,Declining,No
+142,planner,Other Technical Skill,0.131,0.13,0.111,0.107,-14.069,-0.018,,Declining,No
+143,hugging face,Other Technical Skill,0.125,0.162,0.107,0.103,-33.732,-0.055,,Declining,No
+144,groovy,Other Technical Skill,0.129,0.105,0.107,0.104,1.352,0.001,,Stable,No
+145,watson,Other Technical Skill,0.12,0.092,0.097,0.095,6.003,0.006,,Rising,No
+146,redhat,Other Technical Skill,0.11,0.12,0.092,0.088,-23.572,-0.028,,Declining,No
+147,theano,Other Technical Skill,0.112,0.087,0.091,0.089,4.883,0.004,,Rising,No
+148,tidyverse,Other Technical Skill,0.111,0.09,0.09,0.088,-0.231,-0.0,,Stable,No
+149,macos,Other Technical Skill,0.101,0.085,0.084,0.081,-1.789,-0.002,,Stable,No
+150,datarobot,Other Technical Skill,0.102,0.066,0.082,0.08,23.313,0.015,,Rising,No

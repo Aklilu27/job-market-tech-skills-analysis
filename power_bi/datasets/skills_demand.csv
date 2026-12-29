@@ -1,0 +1,253 @@
+skill,skill_category,mention_count,avg_salary_usd,pct_of_all_jobs
+sql,Programming Language,384822,118853.67,48.98
+python,Programming Language,380883,125541.83,48.48
+aws,Cloud / BI / Dev Tool,145377,130481.25,18.5
+azure,Cloud / BI / Dev Tool,132525,125510.22,16.87
+r,Programming Language,130884,118990.86,16.66
+tableau,Cloud / BI / Dev Tool,127207,110553.07,16.19
+excel,Cloud / BI / Dev Tool,127011,91902.1,16.17
+spark,Framework / Library,114604,136011.72,14.59
+power bi,Cloud / BI / Dev Tool,98141,102807.87,12.49
+java,Programming Language,85607,129200.45,10.9
+sas,Programming Language,83396,105523.97,10.62
+hadoop,Framework / Library,64840,131856.76,8.25
+scala,Programming Language,56883,137908.27,7.24
+snowflake,Database,55011,132347.44,7.0
+databricks,Cloud / BI / Dev Tool,53179,128450.09,6.77
+gcp,Cloud / BI / Dev Tool,50725,128406.17,6.46
+git,Cloud / BI / Dev Tool,50223,124479.12,6.39
+kafka,Framework / Library,49924,138768.69,6.35
+airflow,Framework / Library,45251,138957.54,5.76
+oracle,Database,45216,112665.08,5.76
+nosql,Database,45068,131410.44,5.74
+docker,Cloud / BI / Dev Tool,41712,126267.93,5.31
+sql server,Database,40194,111491.5,5.12
+go,Programming Language,38633,120720.39,4.92
+kubernetes,Cloud / BI / Dev Tool,37348,134994.21,4.75
+mongodb,Database,36362,126263.75,4.63
+redshift,Database,33403,135022.75,4.25
+tensorflow,Framework / Library,33190,133910.53,4.22
+pyspark,Framework / Library,32200,129718.26,4.1
+pandas,Framework / Library,32187,130933.89,4.1
+flow,Other Technical Skill,31945,112301.19,4.07
+linux,Cloud / BI / Dev Tool,30707,122708.68,3.91
+word,Cloud / BI / Dev Tool,30571,91014.71,3.89
+sap,Cloud / BI / Dev Tool,29116,99127.76,3.71
+powerpoint,Cloud / BI / Dev Tool,28558,94023.93,3.63
+pytorch,Framework / Library,27270,137627.47,3.47
+mysql,Database,25547,127498.79,3.25
+javascript,Programming Language,25207,108053.71,3.21
+bigquery,Database,24046,129127.73,3.06
+jira,Cloud / BI / Dev Tool,23490,118733.47,2.99
+c++,Programming Language,21404,124370.96,2.72
+postgresql,Database,20695,122771.55,2.63
+numpy,Framework / Library,20447,131334.05,2.6
+terraform,Cloud / BI / Dev Tool,20406,130302.81,2.6
+scikit-learn,Framework / Library,20062,132450.41,2.55
+looker,Cloud / BI / Dev Tool,19970,124994.32,2.54
+github,Cloud / BI / Dev Tool,19953,120560.22,2.54
+jenkins,Cloud / BI / Dev Tool,19805,122963.19,2.52
+ssis,Cloud / BI / Dev Tool,18792,113213.46,2.39
+shell,Other Technical Skill,18580,133036.71,2.36
+qlik,Cloud / BI / Dev Tool,16910,108740.92,2.15
+c#,Programming Language,16787,118836.92,2.14
+c,Other Technical Skill,15699,123202.34,2.0
+windows,Other Technical Skill,13304,107321.83,1.69
+vba,Programming Language,12692,96930.79,1.62
+cassandra,Database,12406,143016.21,1.58
+keras,Framework / Library,12369,128047.21,1.57
+alteryx,Cloud / BI / Dev Tool,12297,107063.1,1.57
+matlab,Programming Language,11903,116038.92,1.52
+unix,Other Technical Skill,11694,119519.48,1.49
+confluence,Other Technical Skill,10746,118972.55,1.37
+spss,Other Technical Skill,10349,96314.93,1.32
+elasticsearch,Database,9935,127733.69,1.26
+bash,Programming Language,9894,118419.51,1.26
+gitlab,Cloud / BI / Dev Tool,9446,122766.98,1.2
+jupyter,Other Technical Skill,9400,127248.59,1.2
+ssrs,Cloud / BI / Dev Tool,9264,104506.59,1.18
+dax,Other Technical Skill,9246,107331.63,1.18
+react,Framework / Library,9206,116375.61,1.17
+outlook,Other Technical Skill,8973,83685.97,1.14
+matplotlib,Framework / Library,8906,125582.47,1.13
+ruby,Programming Language,8784,125820.95,1.12
+sharepoint,Other Technical Skill,8772,98200.93,1.12
+t-sql,Other Technical Skill,8748,110923.9,1.11
+ansible,Other Technical Skill,7889,126635.35,1.0
+html,Other Technical Skill,7859,105283.65,1.0
+express,Other Technical Skill,7417,124945.43,0.94
+spring,Framework / Library,7224,108854.52,0.92
+powershell,Programming Language,7150,115229.82,0.91
+gdpr,Other Technical Skill,7085,124379.65,0.9
+dynamodb,Database,6988,133726.89,0.89
+css,Other Technical Skill,5767,108554.01,0.73
+redis,Database,5714,138260.3,0.73
+sheets,Other Technical Skill,5587,87810.81,0.71
+cognos,Other Technical Skill,5421,96892.4,0.69
+angular,Framework / Library,5353,123397.6,0.68
+microstrategy,Other Technical Skill,5304,116200.15,0.68
+visio,Other Technical Skill,5302,100349.26,0.67
+typescript,Programming Language,5132,128503.0,0.65
+splunk,Other Technical Skill,5106,130255.01,0.65
+bitbucket,Other Technical Skill,5045,125234.64,0.64
+flask,Framework / Library,4802,125979.52,0.61
+perl,Programming Language,4708,122356.08,0.6
+db2,Other Technical Skill,4495,116333.71,0.57
+mongo,Other Technical Skill,4420,152046.4,0.56
+php,Programming Language,4365,120707.07,0.56
+plotly,Framework / Library,4195,119230.59,0.53
+golang,Other Technical Skill,4182,138423.5,0.53
+django,Framework / Library,4010,116652.52,0.51
+seaborn,Framework / Library,3747,125119.66,0.48
+neo4j,Database,3742,138218.04,0.48
+chef,Other Technical Skill,3713,128660.32,0.47
+spreadsheet,Other Technical Skill,3655,78659.66,0.47
+aurora,Other Technical Skill,3195,123622.63,0.41
+node.js,Other Technical Skill,3059,122289.29,0.39
+vue,Other Technical Skill,2942,126920.56,0.37
+ms access,Other Technical Skill,2878,87539.02,0.37
+no-sql,Other Technical Skill,2841,130401.64,0.36
+vmware,Other Technical Skill,2778,110157.2,0.35
+graphql,Other Technical Skill,2678,124595.73,0.34
+slack,Other Technical Skill,2586,117213.09,0.33
+crystal,Other Technical Skill,2488,96794.38,0.32
+nltk,Framework / Library,2485,126733.7,0.32
+julia,Programming Language,2467,123475.58,0.31
+atlassian,Other Technical Skill,2383,134159.83,0.3
+kotlin,Programming Language,2368,126895.49,0.3
+selenium,Other Technical Skill,2297,116017.62,0.29
+fastapi,Framework / Library,2231,133366.11,0.28
+firebase,Other Technical Skill,2218,107342.94,0.28
+visual basic,Other Technical Skill,2215,92634.13,0.28
+opencv,Other Technical Skill,2185,125118.97,0.28
+yarn,Other Technical Skill,2171,116795.72,0.28
+node,Other Technical Skill,1999,150529.23,0.25
+rust,Programming Language,1958,138692.78,0.25
+assembly,Other Technical Skill,1918,108607.68,0.24
+zoom,Other Technical Skill,1892,117026.97,0.24
+swift,Programming Language,1884,117173.25,0.24
+notion,Other Technical Skill,1802,129611.37,0.23
+phoenix,Other Technical Skill,1780,117284.25,0.23
+puppet,Other Technical Skill,1724,127351.59,0.22
+unity,Other Technical Skill,1692,118428.47,0.22
+ibm cloud,Other Technical Skill,1691,123953.81,0.22
+terminal,Other Technical Skill,1676,104715.17,0.21
+jquery,Other Technical Skill,1501,113117.77,0.19
+unify,Other Technical Skill,1309,116567.83,0.17
+ggplot2,Other Technical Skill,1287,119026.95,0.16
+ubuntu,Other Technical Skill,1242,122638.91,0.16
+asp.net,Other Technical Skill,1226,106566.9,0.16
+svn,Other Technical Skill,1197,129548.8,0.15
+mxnet,Other Technical Skill,1147,123609.99,0.15
+mariadb,Database,1135,115011.18,0.14
+planner,Other Technical Skill,1031,84376.8,0.13
+groovy,Other Technical Skill,1014,116514.18,0.13
+hugging face,Other Technical Skill,983,138478.43,0.13
+watson,Other Technical Skill,941,143299.72,0.12
+theano,Other Technical Skill,877,130361.31,0.11
+tidyverse,Other Technical Skill,875,123238.68,0.11
+redhat,Other Technical Skill,867,122962.13,0.11
+datarobot,Other Technical Skill,803,125699.43,0.1
+macos,Other Technical Skill,796,93481.44,0.1
+openstack,Other Technical Skill,788,101205.34,0.1
+rshiny,Other Technical Skill,777,125831.92,0.1
+microsoft teams,Other Technical Skill,738,94715.24,0.09
+dplyr,Other Technical Skill,670,140509.67,0.09
+centos,Other Technical Skill,659,126932.56,0.08
+react.js,Other Technical Skill,653,117102.47,0.08
+smartsheet,Other Technical Skill,640,80221.66,0.08
+couchbase,Other Technical Skill,639,129118.23,0.08
+vue.js,Other Technical Skill,620,108853.0,0.08
+ruby on rails,Other Technical Skill,616,140129.53,0.08
+trello,Other Technical Skill,569,91095.18,0.07
+asana,Other Technical Skill,556,123226.03,0.07
+flutter,Other Technical Skill,491,77965.18,0.06
+vb.net,Other Technical Skill,483,87592.26,0.06
+wire,Other Technical Skill,465,86698.23,0.06
+pulumi,Other Technical Skill,457,111771.78,0.06
+solidity,Other Technical Skill,438,143979.96,0.06
+npm,Other Technical Skill,428,102548.05,0.05
+colocation,Other Technical Skill,368,94852.67,0.05
+sqlite,Database,367,110140.08,0.05
+sass,Other Technical Skill,362,109499.67,0.05
+cobol,Other Technical Skill,360,110447.11,0.05
+laravel,Other Technical Skill,341,89225.47,0.04
+firestore,Other Technical Skill,334,101169.24,0.04
+elixir,Other Technical Skill,311,112073.46,0.04
+debian,Other Technical Skill,301,196500.0,0.04
+airtable,Other Technical Skill,296,127644.97,0.04
+clojure,Other Technical Skill,294,137651.36,0.04
+symphony,Other Technical Skill,288,86971.84,0.04
+unreal,Other Technical Skill,285,113648.66,0.04
+fortran,Other Technical Skill,283,89322.62,0.04
+arch,Other Technical Skill,280,124092.6,0.04
+digitalocean,Other Technical Skill,275,129899.9,0.04
+haskell,Other Technical Skill,253,119317.86,0.03
+codecommit,Other Technical Skill,249,147756.76,0.03
+twilio,Other Technical Skill,249,109288.0,0.03
+dart,Other Technical Skill,245,102001.85,0.03
+webex,Other Technical Skill,235,94111.95,0.03
+electron,Other Technical Skill,230,114678.44,0.03
+couchdb,Other Technical Skill,213,126446.6,0.03
+heroku,Other Technical Skill,210,141666.67,0.03
+next.js,Other Technical Skill,209,132375.56,0.03
+drupal,Other Technical Skill,200,105234.43,0.03
+apl,Other Technical Skill,195,75074.48,0.02
+lua,Other Technical Skill,187,163250.0,0.02
+asp.net core,Other Technical Skill,184,155000.0,0.02
+monday.com,Other Technical Skill,177,80052.84,0.02
+powerbi,Other Technical Skill,170,,0.02
+symfony,Other Technical Skill,160,,0.02
+objective-c,Other Technical Skill,158,131825.0,0.02
+f#,Other Technical Skill,157,,0.02
+qt,Other Technical Skill,153,91400.0,0.02
+erlang,Other Technical Skill,135,121583.33,0.02
+cordova,Other Technical Skill,132,105130.9,0.02
+clickup,Other Technical Skill,132,115000.0,0.02
+ionic,Other Technical Skill,132,,0.02
+suse,Other Technical Skill,120,125000.0,0.02
+angular.js,Other Technical Skill,115,127050.0,0.01
+mlr,Other Technical Skill,112,145000.0,0.01
+ringcentral,Other Technical Skill,105,109266.13,0.01
+svelte,Other Technical Skill,103,94575.0,0.01
+ovh,Other Technical Skill,98,,0.01
+wsl,Other Technical Skill,96,,0.01
+delphi,Other Technical Skill,90,96048.0,0.01
+workfront,Other Technical Skill,80,94155.01,0.01
+tidyr,Other Technical Skill,75,,0.01
+lisp,Other Technical Skill,75,104123.75,0.01
+wrike,Other Technical Skill,73,81075.47,0.01
+pascal,Other Technical Skill,68,92000.0,0.01
+blazor,Other Technical Skill,67,74733.33,0.01
+xamarin,Other Technical Skill,62,121250.0,0.01
+play framework,Other Technical Skill,60,,0.01
+fedora,Other Technical Skill,51,,0.01
+google chat,Other Technical Skill,44,,0.01
+nuix,Other Technical Skill,42,45760.0,0.01
+dlib,Other Technical Skill,38,,0.0
+ocaml,Other Technical Skill,35,,0.0
+gatsby,Other Technical Skill,34,147500.0,0.0
+sqlserver,Other Technical Skill,28,,0.0
+fastify,Other Technical Skill,26,133000.0,0.0
+mlpack,Other Technical Skill,25,,0.0
+mattermost,Other Technical Skill,24,,0.0
+linode,Other Technical Skill,20,,0.0
+kali,Other Technical Skill,17,89100.0,0.0
+capacitor,Other Technical Skill,15,,0.0
+homebrew,Other Technical Skill,14,96773.0,0.0
+chainer,Other Technical Skill,13,105000.0,0.0
+ember.js,Other Technical Skill,12,,0.0
+nuxt.js,Other Technical Skill,12,,0.0
+shogun,Other Technical Skill,11,,0.0
+microsoft lists,Other Technical Skill,8,52000.0,0.0
+huggingface,Other Technical Skill,4,,0.0
+esquisse,Other Technical Skill,3,,0.0
+asp.netcore,Other Technical Skill,3,,0.0
+deno,Other Technical Skill,2,,0.0
+rocketchat,Other Technical Skill,1,,0.0
+msaccess,Other Technical Skill,1,,0.0
+visualbasic,Other Technical Skill,1,,0.0
+dingtalk,Other Technical Skill,1,,0.0
+wimi,Other Technical Skill,1,,0.0
+gtx,Other Technical Skill,1,,0.0
+rubyon rails,Other Technical Skill,1,,0.0

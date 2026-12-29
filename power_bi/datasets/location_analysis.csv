@@ -1,0 +1,162 @@
+job_country,job_count,avg_salary_usd
+United States,206287,115445.04
+India,51080,111956.58
+United Kingdom,40374,109796.35
+France,39919,102919.93
+Germany,27693,114108.88
+Spain,25099,106071.86
+Singapore,23693,104828.33
+Sudan,21780,123490.66
+Netherlands,20629,113811.3
+Italy,17012,93058.32
+Canada,16026,120121.4
+Mexico,15131,114570.85
+Poland,14791,106946.17
+Portugal,14504,115468.68
+Australia,12948,82625.81
+South Africa,12409,97014.86
+Belgium,12074,95782.51
+Philippines,11785,83937.3
+Ireland,11160,121133.44
+Switzerland,9922,105229.04
+Austria,9706,98902.28
+Malaysia,9218,94981.88
+Argentina,8735,107066.52
+Chile,8118,117108.58
+Hong Kong,7841,89086.32
+Colombia,7782,106905.8
+United Arab Emirates,7537,93424.5
+Brazil,7031,116424.84
+Denmark,6950,111008.47
+Costa Rica,6357,106793.88
+Sweden,6299,120636.62
+Peru,6170,110666.88
+Israel,4887,111304.06
+Czechia,4552,111476.26
+Thailand,4161,100570.02
+Russia,3743,292500.0
+Romania,3726,102377.93
+Saudi Arabia,3400,
+Indonesia,2993,90313.82
+Egypt,2931,89094.53
+Finland,2564,111784.21
+China,2534,93897.63
+New Zealand,2461,104709.74
+Vietnam,2414,90927.24
+Hungary,2387,103242.2
+Luxembourg,2206,103898.38
+Pakistan,2148,97995.52
+Japan,2079,104061.24
+Greece,2055,102212.13
+Ukraine,1905,94186.14
+Puerto Rico,1719,75641.94
+Kenya,1705,86051.88
+Norway,1692,111540.68
+South Korea,1682,116728.3
+Lithuania,1500,112562.3
+Taiwan,1496,81231.38
+Qatar,1403,
+Uruguay,1386,69333.33
+Turkey,1357,81997.04
+Bulgaria,1236,111136.86
+Morocco,1214,111881.54
+Panama,1144,105375.0
+Nigeria,1052,87010.15
+Serbia,1026,102317.03
+Slovakia,964,114428.13
+Jordan,935,66346.0
+Cyprus,780,111074.35
+Sri Lanka,731,109786.44
+Malta,708,104180.57
+Tunisia,705,118754.6
+Kuwait,697,
+Ecuador,656,
+Kazakhstan,630,87883.4
+Estonia,576,84618.5
+Belarus,543,213520.0
+Dominican Republic,478,157500.0
+Lebanon,463,87986.5
+Namibia,412,140857.14
+Latvia,397,100887.17
+Croatia,365,98509.63
+Bahrain,353,
+Uzbekistan,333,30750.0
+Uganda,324,65866.67
+Guatemala,303,68750.0
+Armenia,289,78757.0
+Bangladesh,284,60981.33
+Ghana,279,52000.0
+Nepal,270,118476.67
+Guam,249,99574.07
+Moldova,241,
+Mauritius,231,86509.14
+U.S. Virgin Islands,218,105822.07
+Slovenia,205,86066.67
+Oman,189,
+Jamaica,169,144266.67
+Macedonia (FYROM),130,71300.0
+El Salvador,126,121875.0
+Albania,119,79472.5
+Iraq,113,
+Senegal,111,100500.0
+Nicaragua,111,111175.0
+Algeria,111,43075.0
+Zambia,104,90670.0
+Ethiopia,93,
+Azerbaijan,83,72000.0
+Zimbabwe,80,54972.5
+Kyrgyzstan,79,
+Honduras,79,63000.0
+Cambodia,78,89204.0
+Bahamas,69,193770.18
+Venezuela,69,166400.0
+Paraguay,67,139266.67
+Rwanda,61,
+Réunion,60,
+Bolivia,60,166400.0
+Trinidad and Tobago,58,
+Myanmar,56,75000.0
+Côte d'Ivoire,53,147500.0
+Tanzania,50,
+Unknown,49,
+Bosnia and Herzegovina,48,89100.0
+Liberia,47,
+Montenegro,47,53014.0
+Iceland,45,
+Benin,42,31200.0
+Mongolia,41,
+"Congo, Democratic Republic of the",41,99294.17
+Libya,37,
+Malawi,30,
+Botswana,27,
+Haiti,27,
+Suriname,22,
+Burkina Faso,21,
+Cameroon,21,52000.0
+Mozambique,21,
+Cayman Islands,21,
+Barbados,20,
+Togo,17,
+Afghanistan,16,
+Palestine,16,
+Brunei,15,103775.0
+Mali,14,110000.0
+Tajikistan,13,
+Fiji,12,
+Somalia,12,
+Madagascar,12,
+Laos,11,
+Angola,11,
+Yemen,10,
+Djibouti,8,
+Guyana,7,
+Curaçao,7,
+Guadeloupe,7,
+Papua New Guinea,6,
+Gambia,5,31200.0
+Guinea,4,
+Northern Mariana Islands,4,155485.5
+Bhutan,3,
+Mauritania,3,
+Lesotho,3,
+Maldives,2,

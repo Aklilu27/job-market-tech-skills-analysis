@@ -1,0 +1,17 @@
+skill,skill_category,mention_count,avg_salary_usd,pct_of_all_jobs
+snowflake,Database,55011,132347.44,7.0
+oracle,Database,45216,112665.08,5.76
+nosql,Database,45068,131410.44,5.74
+sql server,Database,40194,111491.5,5.12
+mongodb,Database,36362,126263.75,4.63
+redshift,Database,33403,135022.75,4.25
+mysql,Database,25547,127498.79,3.25
+bigquery,Database,24046,129127.73,3.06
+postgresql,Database,20695,122771.55,2.63
+cassandra,Database,12406,143016.21,1.58
+elasticsearch,Database,9935,127733.69,1.26
+dynamodb,Database,6988,133726.89,0.89
+redis,Database,5714,138260.3,0.73
+neo4j,Database,3742,138218.04,0.48
+mariadb,Database,1135,115011.18,0.14
+sqlite,Database,367,110140.08,0.05

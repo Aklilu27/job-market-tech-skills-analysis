@@ -1,0 +1,22 @@
+skill,skill_category,mention_count,avg_salary_usd,pct_of_all_jobs
+spark,Framework / Library,114604,136011.72,14.59
+hadoop,Framework / Library,64840,131856.76,8.25
+kafka,Framework / Library,49924,138768.69,6.35
+airflow,Framework / Library,45251,138957.54,5.76
+tensorflow,Framework / Library,33190,133910.53,4.22
+pyspark,Framework / Library,32200,129718.26,4.1
+pandas,Framework / Library,32187,130933.89,4.1
+pytorch,Framework / Library,27270,137627.47,3.47
+numpy,Framework / Library,20447,131334.05,2.6
+scikit-learn,Framework / Library,20062,132450.41,2.55
+keras,Framework / Library,12369,128047.21,1.57
+react,Framework / Library,9206,116375.61,1.17
+matplotlib,Framework / Library,8906,125582.47,1.13
+spring,Framework / Library,7224,108854.52,0.92
+angular,Framework / Library,5353,123397.6,0.68
+flask,Framework / Library,4802,125979.52,0.61
+plotly,Framework / Library,4195,119230.59,0.53
+django,Framework / Library,4010,116652.52,0.51
+seaborn,Framework / Library,3747,125119.66,0.48
+nltk,Framework / Library,2485,126733.7,0.32
+fastapi,Framework / Library,2231,133366.11,0.28

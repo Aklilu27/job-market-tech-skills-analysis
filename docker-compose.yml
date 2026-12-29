@@ -1,32 +1,59 @@
 
 services:
 
-  # Copy Spark distribution into a persistent Docker volume
+  # ==========================================
+  # 1. SPARK DISTRIBUTION
+  # ==========================================
   spark-distribution:
     image: apache/spark:3.5.10
     container_name: grouph-spark-copy
 
-    entrypoint: ["/bin/bash", "-lc"]
+    # Run as root to write into the Docker volume
+    user: "0:0"
 
-    command: >
-      set -e;
-      if [ ! -x /spark-dist/bin/spark-submit ]; then
-        echo "Copying Spark distribution...";
-        cp -a /opt/spark/. /spark-dist/;
-      else
-        echo "Spark distribution already exists.";
-      fi;
-      echo "Spark distribution is ready."
+    entrypoint: ["/bin/bash", "-c"]
+
+    command:
+      - |
+        set -e
+
+        echo "Checking Spark distribution..."
+
+        mkdir -p /spark-dist
+
+        if [ ! -x /spark-dist/bin/spark-submit ]; then
+          echo "Copying Spark 3.5.10..."
+
+          cp -a /opt/spark/. /spark-dist/
+
+          chmod -R a+rX /spark-dist
+
+          echo "Spark copied successfully."
+        else
+          echo "Spark distribution already exists."
+        fi
+
+        test -x /spark-dist/bin/spark-submit
+
+        echo "Checking Spark version..."
+        /spark-dist/bin/spark-submit --version
+
+        echo "Spark distribution is ready."
 
     volumes:
       - spark_distribution:/spark-dist
 
     restart: "no"
 
-  # Apache Zeppelin notebook environment
+
+  # ==========================================
+  # 2. APACHE ZEPPELIN
+  # ==========================================
   zeppelin:
     image: apache/zeppelin:0.12.1
     container_name: grouph-zeppelin
+    user: "0:0"
+
     restart: unless-stopped
 
     ports:
@@ -37,31 +64,40 @@ services:
       SPARK_HOME: /opt/spark
       SPARK_CONF_DIR: /config
       ZEPPELIN_IN_DOCKER: "true"
-      ZEPPELIN_LOG_DIR: /logs
+      ZEPPELIN_LOG_DIR: /tmp/zeppelin-logs
       ZEPPELIN_NOTEBOOK_DIR: /notebook
 
     volumes:
-      # Spark installation (read-only)
+
+      # Spark installation
       - spark_distribution:/opt/spark:ro
 
-      # Spark configuration (separate directory)
+      # Spark configuration
       - ./config/spark-defaults.conf:/config/spark-defaults.conf:ro
 
-      # Project datasets
+      # Raw datasets
       - ./dataset/raw:/data/raw
+
+      # Processed datasets
       - ./dataset/processed:/data/processed
 
-      # Zeppelin notebooks and logs
+      # Zeppelin notebooks
       - ./notebooks:/notebook
+
+      # Logs
       - ./logs:/logs
 
     depends_on:
       spark-distribution:
         condition: service_completed_successfully
 
-    mem_limit: 2500m
+    mem_limit: 4096m
     cpus: 3.0
 
+
+# ==========================================
+# 3. PERSISTENT VOLUME
+# ==========================================
 volumes:
   spark_distribution:
     name: bigdataproject_spark_distribution

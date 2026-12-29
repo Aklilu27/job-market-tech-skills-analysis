@@ -1,0 +1,25 @@
+query_topic,language,repo_count,total_stars,total_forks
+big_data,Python,8,38202,9437
+big_data,Scala,7,14871,4062
+big_data,Java,3,7000,1809
+big_data,Jupyter Notebook,2,4552,1313
+big_data,Shell,2,3950,1025
+big_data,Rust,1,3567,268
+big_data,JavaScript,1,3134,633
+big_data,C#,2,3039,546
+big_data,Other,2,2288,608
+big_data,R,1,971,310
+machine_learning,Python,12,918968,164007
+machine_learning,Other,4,299742,40493
+machine_learning,C++,2,278227,87788
+machine_learning,Jupyter Notebook,3,275107,54267
+machine_learning,MDX,1,180345,22878
+machine_learning,Julia,1,49337,5940
+python,Python,30,1109444,218607
+sql_data,Python,11,129372,19559
+sql_data,Jupyter Notebook,2,97964,17003
+sql_data,Other,2,43844,5398
+sql_data,Go,5,42733,5925
+sql_data,Java,1,30551,3559
+sql_data,Rust,3,27435,2445
+sql_data,TypeScript,2,15936,1423
