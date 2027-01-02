@@ -1,0 +1,327 @@
+{
+  "paragraphs": [
+    {
+      "title": "1. ML Feature Engineering (Salary Prediction)",
+      "text": "%pyspark\nfrom pyspark.sql.functions import (\n    col, when, lower, coalesce, lit, size, split, regexp_replace, avg, count\n)\n\ndf \u003d spark.read.parquet(\"/data/processed/jobs_clean\").filter(col(\"salary_annual_usd\").isNotNull())\n\n# Keep top 15 countries + Other to avoid high-cardinality noise\ntop_countries \u003d [r[\"job_country\"] for r in df.groupBy(\"job_country\").count().orderBy(col(\"count\").desc()).limit(15).collect()]\ntop_schedules \u003d [\"Full-time\", \"Part-time\", \"Contractor\", \"Internship\"]\n\ndf_ml \u003d (\n    df.withColumn(\"country_grp\", when(col(\"job_country\").isin(top_countries), col(\"job_country\")).otherwise(\"Other\"))\n    .withColumn(\"schedule_grp\", when(col(\"job_schedule_type\").isin(top_schedules), col(\"job_schedule_type\")).otherwise(\"Other\"))\n    .withColumn(\"is_remote\", when(col(\"job_work_from_home\") \u003d\u003d True, 1.0).otherwise(0.0))\n    .withColumn(\"no_degree\", when(col(\"job_no_degree_mention\") \u003d\u003d True, 1.0).otherwise(0.0))\n    .withColumn(\"skills_lower\", coalesce(lower(col(\"job_skills\")), lit(\"\")))\n    .withColumn(\"skill_count\", when(col(\"job_skills\").isNull(), 0.0).otherwise(size(split(regexp_replace(regexp_replace(col(\"job_skills\"), r\"[\\[\\]\u0027]\", \"\"), \u0027\"\u0027, \"\"), \",\")).cast(\"double\")))\n)\n\ntop_skills \u003d [\"python\", \"sql\", \"spark\", \"aws\", \"azure\", \"gcp\", \"tableau\", \"power bi\", \"r\", \"kafka\"]\nfor sk in top_skills:\n    col_name \u003d \"has_\" + sk.replace(\" \", \"_\")\n    df_ml \u003d df_ml.withColumn(col_name, when(col(\"skills_lower\").contains(sk), 1.0).otherwise(0.0))\n\nml_count \u003d df_ml.count()\nprint(f\"ML dataset ready: {ml_count:,} reliable salary records\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 16:39:13.653",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "ML dataset ready: 32,660 reliable salary records\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d0"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d1"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d2"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d3"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d4"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797611953561_1922672496",
+      "id": "paragraph_1797611953561_1922672496",
+      "dateCreated": "2026-12-18 16:39:13.562",
+      "dateStarted": "2026-12-18 16:39:13.683",
+      "dateFinished": "2026-12-18 16:40:42.912",
+      "status": "FINISHED"
+    },
+    {
+      "title": "2. Spark MLlib Model Training \u0026 Evaluation",
+      "text": "%pyspark\nimport pandas as pd\nfrom pyspark.ml import Pipeline\nfrom pyspark.ml.feature import StringIndexer, OneHotEncoder, VectorAssembler\nfrom pyspark.ml.regression import LinearRegression, DecisionTreeRegressor, RandomForestRegressor\nfrom pyspark.ml.evaluation import RegressionEvaluator\n\ncat_cols \u003d [\"job_title_short\", \"country_grp\", \"schedule_grp\"]\nindexers \u003d [StringIndexer(inputCol\u003dc, outputCol\u003dc + \"_idx\", handleInvalid\u003d\"keep\") for c in cat_cols]\nencoders \u003d [OneHotEncoder(inputCol\u003dc + \"_idx\", outputCol\u003dc + \"_vec\") for c in cat_cols]\n\nnum_cols \u003d [\"is_remote\", \"no_degree\", \"skill_count\"] + [\"has_\" + s.replace(\" \", \"_\") for s in top_skills]\nassembler \u003d VectorAssembler(\n    inputCols\u003d[c + \"_vec\" for c in cat_cols] + num_cols,\n    outputCol\u003d\"features\"\n)\n\ntrain_df, test_df \u003d df_ml.randomSplit([0.8, 0.2], seed\u003d42)\nprint(f\"Train rows: {train_df.count():,} | Test rows: {test_df.count():,}\")\n\nmodels \u003d {\n    \"Linear Regression\": LinearRegression(featuresCol\u003d\"features\", labelCol\u003d\"salary_annual_usd\", maxIter\u003d50, regParam\u003d0.1),\n    \"Decision Tree Regressor\": DecisionTreeRegressor(featuresCol\u003d\"features\", labelCol\u003d\"salary_annual_usd\", maxDepth\u003d8, maxBins\u003d64, seed\u003d42),\n    \"Random Forest Regressor\": RandomForestRegressor(featuresCol\u003d\"features\", labelCol\u003d\"salary_annual_usd\", numTrees\u003d30, maxDepth\u003d8, maxBins\u003d64, seed\u003d42),\n}\n\neval_mae \u003d RegressionEvaluator(labelCol\u003d\"salary_annual_usd\", predictionCol\u003d\"prediction\", metricName\u003d\"mae\")\neval_mse \u003d RegressionEvaluator(labelCol\u003d\"salary_annual_usd\", predictionCol\u003d\"prediction\", metricName\u003d\"mse\")\neval_rmse \u003d RegressionEvaluator(labelCol\u003d\"salary_annual_usd\", predictionCol\u003d\"prediction\", metricName\u003d\"rmse\")\neval_r2 \u003d RegressionEvaluator(labelCol\u003d\"salary_annual_usd\", predictionCol\u003d\"prediction\", metricName\u003d\"r2\")\n\nresults \u003d []\nfitted_pipelines \u003d {}\nfor name, algo in models.items():\n    pipe \u003d Pipeline(stages\u003dindexers + encoders + [assembler, algo])\n    model \u003d pipe.fit(train_df)\n    preds \u003d model.transform(test_df)\n    mae \u003d eval_mae.evaluate(preds)\n    mse \u003d eval_mse.evaluate(preds)\n    rmse \u003d eval_rmse.evaluate(preds)\n    r2 \u003d eval_r2.evaluate(preds)\n    results.append({\n        \"Model\": name,\n        \"Engine\": \"Spark MLlib\",\n        \"MAE\": round(mae, 2),\n        \"MSE\": round(mse, 2),\n        \"RMSE\": round(rmse, 2),\n        \"R2\": round(r2, 4),\n    })\n    fitted_pipelines[name] \u003d model\n    print(f\"{name:25s} -\u003e MAE\u003d${mae:,.2f} | RMSE\u003d${rmse:,.2f} | R2\u003d{r2:.4f}\")\n\npd.DataFrame(results).to_csv(\"/data/processed/bi_exports/spark_ml_comparison.csv\", index\u003dFalse)\nprint(\"Saved /data/processed/bi_exports/spark_ml_comparison.csv\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 16:40:43.167",
+      "progress": 75,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Train rows: 26,324 | Test rows: 6,336\nLinear Regression         -\u003e MAE\u003d$31,197.55 | RMSE\u003d$41,794.36 | R2\u003d0.2334\nDecision Tree Regressor   -\u003e MAE\u003d$31,597.25 | RMSE\u003d$42,509.27 | R2\u003d0.2070\nRandom Forest Regressor   -\u003e MAE\u003d$30,808.58 | RMSE\u003d$41,318.72 | R2\u003d0.2508\nSaved /data/processed/bi_exports/spark_ml_comparison.csv\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d5"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d6"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d7"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d8"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d9"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d10"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d11"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d12"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d13"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d14"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d15"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d16"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d17"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d18"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d19"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d20"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d21"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d22"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d23"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d24"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d25"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d26"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d27"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d28"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d29"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d30"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d31"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d32"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d33"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d34"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d35"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d36"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d37"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d38"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d39"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d40"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d41"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d42"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d43"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d44"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d45"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d46"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d47"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d48"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d49"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d50"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d51"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d52"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d53"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d54"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d55"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d56"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d57"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d58"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d59"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d60"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d61"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d62"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797612043034_444674156",
+      "id": "paragraph_1797612043034_444674156",
+      "dateCreated": "2026-12-18 16:40:43.035",
+      "dateStarted": "2026-12-18 16:40:43.231",
+      "dateFinished": "2026-12-18 16:46:19.617",
+      "status": "FINISHED"
+    },
+    {
+      "title": "3. Future Skill \u0026 Salary Recommendations",
+      "text": "%pyspark\n# Future Skill \u0026 Salary Recommendations using Best Spark ML Model (Random Forest)\nrf_model \u003d fitted_pipelines[\"Random Forest Regressor\"]\n\nroles \u003d [\"Data Analyst\", \"Data Scientist\", \"Data Engineer\", \"Software Engineer\", \"Machine Learning Engineer\"]\nrec_skills \u003d [\"python\", \"sql\", \"spark\", \"aws\", \"azure\", \"tableau\"]\n\nbase_rows \u003d []\nfor role in roles:\n    # Baseline: United States, Full-time, onsite, degree mentioned, 2 skills, no target skill\n    row_base \u003d {\n        \"job_title_short\": role, \"country_grp\": \"United States\", \"schedule_grp\": \"Full-time\",\n        \"is_remote\": 0.0, \"no_degree\": 0.0, \"skill_count\": 3.0,\n        \"has_python\": 0.0, \"has_sql\": 0.0, \"has_spark\": 0.0, \"has_aws\": 0.0,\n        \"has_azure\": 0.0, \"has_gcp\": 0.0, \"has_tableau\": 0.0, \"has_power_bi\": 0.0,\n        \"has_r\": 0.0, \"has_kafka\": 0.0, \"scenario\": \"Baseline\", \"added_skill\": \"None\"\n    }\n    base_rows.append(row_base)\n    for sk in rec_skills:\n        row_sk \u003d dict(row_base)\n        row_sk[\"has_\" + sk.replace(\" \", \"_\")] \u003d 1.0\n        row_sk[\"skill_count\"] \u003d 4.0\n        row_sk[\"scenario\"] \u003d f\"Add {sk.upper()}\"\n        row_sk[\"added_skill\"] \u003d sk\n        base_rows.append(row_sk)\n\ndf_scenarios \u003d spark.createDataFrame(pd.DataFrame(base_rows))\npreds_sc \u003d rf_model.transform(df_scenarios).select(\"job_title_short\", \"scenario\", \"added_skill\", \"prediction\").toPandas()\n\n# Calculate uplift vs Baseline per role\nbase_map \u003d preds_sc[preds_sc[\"scenario\"] \u003d\u003d \"Baseline\"].set_index(\"job_title_short\")[\"prediction\"].to_dict()\npreds_sc[\"baseline_salary_usd\"] \u003d preds_sc[\"job_title_short\"].map(base_map).round(2)\npreds_sc[\"predicted_salary_usd\"] \u003d preds_sc[\"prediction\"].round(2)\npreds_sc[\"estimated_uplift_usd\"] \u003d (preds_sc[\"predicted_salary_usd\"] - preds_sc[\"baseline_salary_usd\"]).round(2)\npreds_out \u003d preds_sc[preds_sc[\"scenario\"] !\u003d \"Baseline\"][[\"job_title_short\", \"added_skill\", \"baseline_salary_usd\", \"predicted_salary_usd\", \"estimated_uplift_usd\"]].sort_values([\"job_title_short\", \"estimated_uplift_usd\"], ascending\u003d[True, False])\n\nprint(preds_out.to_string(index\u003dFalse))\npreds_out.to_csv(\"/data/processed/bi_exports/ml_future_recommendations.csv\", index\u003dFalse)\nprint(\"Saved /data/processed/bi_exports/ml_future_recommendations.csv\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 16:46:20.008",
+      "progress": 100,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "          job_title_short added_skill  baseline_salary_usd  predicted_salary_usd  estimated_uplift_usd\n             Data Analyst       spark             81617.75              99897.96              18280.21\n             Data Analyst         aws             81617.75              94871.96              13254.21\n             Data Analyst      python             81617.75              94637.89              13020.14\n             Data Analyst         sql             81617.75              88047.67               6429.92\n             Data Analyst     tableau             81617.75              86383.00               4765.25\n             Data Analyst       azure             81617.75              85908.33               4290.58\n            Data Engineer       spark            124751.67             135540.70              10789.03\n            Data Engineer      python            124751.67             130709.35               5957.68\n            Data Engineer         aws            124751.67             125559.19                807.52\n            Data Engineer       azure            124751.67             124652.72                -98.95\n            Data Engineer         sql            124751.67             124457.87               -293.80\n            Data Engineer     tableau            124751.67             124202.33               -549.34\n           Data Scientist       spark            125215.52             137318.02              12102.50\n           Data Scientist      python            125215.52             131675.88               6460.36\n           Data Scientist       azure            125215.52             126505.15               1289.63\n           Data Scientist         sql            125215.52             125848.95                633.43\n           Data Scientist         aws            125215.52             125424.87                209.35\n           Data Scientist     tableau            125215.52             124973.53               -241.99\nMachine Learning Engineer       spark            121954.22             135445.08              13490.86\nMachine Learning Engineer      python            121954.22             128860.93               6906.71\nMachine Learning Engineer         aws            121954.22             123624.47               1670.25\nMachine Learning Engineer         sql            121954.22             121954.22                  0.00\nMachine Learning Engineer       azure            121954.22             121855.28                -98.94\nMachine Learning Engineer     tableau            121954.22             120982.41               -971.81\n        Software Engineer       spark            120671.45             134078.61              13407.16\n        Software Engineer      python            120671.45             128860.93               8189.48\n        Software Engineer         aws            120671.45             121647.09                975.64\n        Software Engineer       azure            120671.45             120572.51                -98.94\n        Software Engineer         sql            120671.45             120205.25               -466.20\n        Software Engineer     tableau            120671.45             119699.63               -971.82\nSaved /data/processed/bi_exports/ml_future_recommendations.csv\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d63"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797612379767_1812858855",
+      "id": "paragraph_1797612379767_1812858855",
+      "dateCreated": "2026-12-18 16:46:19.767",
+      "dateStarted": "2026-12-18 16:46:20.048",
+      "dateFinished": "2026-12-18 16:46:26.196",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "04_Week5_Machine_Learning_and_Recommendations",
+  "id": "2NA7V318V",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.1",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}

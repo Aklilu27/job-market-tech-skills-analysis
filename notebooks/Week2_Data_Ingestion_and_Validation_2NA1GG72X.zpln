@@ -1,0 +1,177 @@
+{
+  "paragraphs": [
+    {
+      "title": "1. Spark \u0026 Job Postings Ingestion",
+      "text": "%pyspark\nprint(\"Spark Version:\", spark.version)\nprint(\"Spark Master:\", spark.sparkContext.master)\nprint(\"App Name:\", spark.sparkContext.appName)\n\ndf_jobs \u003d spark.read.csv(\n    \"/data/raw/data_jobs.csv\",\n    header\u003dTrue,\n    inferSchema\u003dTrue,\n    escape\u003d\u0027\"\u0027\n)\njobs_count \u003d df_jobs.count()\nprint(f\"data_jobs.csv -\u003e Rows: {jobs_count:,}, Columns: {len(df_jobs.columns)}\")\ndf_jobs.printSchema()\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 14:30:00.547",
+      "progress": 25,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Spark Version: 3.5.10\nSpark Master: local[*]\nApp Name: spark-shared_process\ndata_jobs.csv -\u003e Rows: 785,741, Columns: 17\nroot\n |-- job_title_short: string (nullable \u003d true)\n |-- job_title: string (nullable \u003d true)\n |-- job_location: string (nullable \u003d true)\n |-- job_via: string (nullable \u003d true)\n |-- job_schedule_type: string (nullable \u003d true)\n |-- job_work_from_home: boolean (nullable \u003d true)\n |-- search_location: string (nullable \u003d true)\n |-- job_posted_date: timestamp (nullable \u003d true)\n |-- job_no_degree_mention: boolean (nullable \u003d true)\n |-- job_health_insurance: boolean (nullable \u003d true)\n |-- job_country: string (nullable \u003d true)\n |-- salary_rate: string (nullable \u003d true)\n |-- salary_year_avg: double (nullable \u003d true)\n |-- salary_hour_avg: double (nullable \u003d true)\n |-- company_name: string (nullable \u003d true)\n |-- job_skills: string (nullable \u003d true)\n |-- job_type_skills: string (nullable \u003d true)\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d0"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d1"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d2"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d3"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797604200189_135449035",
+      "id": "paragraph_1797604200189_135449035",
+      "dateCreated": "2026-12-18 14:30:00.189",
+      "dateStarted": "2026-12-18 14:30:00.987",
+      "dateFinished": "2026-12-18 14:38:30.867",
+      "status": "FINISHED"
+    },
+    {
+      "title": "2. Top 1000 Tech Companies Ingestion",
+      "text": "%pyspark\ndf_comp \u003d spark.read.csv(\n    \"/data/raw/Top 1000 technology companies.csv\",\n    header\u003dTrue,\n    inferSchema\u003dTrue\n)\ncomp_count \u003d df_comp.count()\nprint(f\"Top 1000 technology companies.csv -\u003e Rows: {comp_count:,}, Columns: {len(df_comp.columns)}\")\ndf_comp.printSchema()\ndf_comp.show(5, truncate\u003d40)\n\ndf_comp.write.mode(\"overwrite\").parquet(\"/data/processed/companies_ref\")\nprint(\"Saved /data/processed/companies_ref\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 14:38:35.125",
+      "progress": 100,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Top 1000 technology companies.csv -\u003e Rows: 1,000, Columns: 7\nroot\n |-- Ranking: integer (nullable \u003d true)\n |-- Company: string (nullable \u003d true)\n |-- Market Cap: string (nullable \u003d true)\n |-- Stock: string (nullable \u003d true)\n |-- Country: string (nullable \u003d true)\n |-- Sector: string (nullable \u003d true)\n |-- Industry: string (nullable \u003d true)\n\n+-------+----------------------------------------+----------+-----+-------------+----------+-----------------------+\n|Ranking|                                 Company|Market Cap|Stock|      Country|    Sector|               Industry|\n+-------+----------------------------------------+----------+-----+-------------+----------+-----------------------+\n|      1|                              Apple Inc.|  $2.866 T| AAPL|United States|Technology|   Consumer Electronics|\n|      2|                   Microsoft Corporation|  $2.755 T| MSFT|United States|Technology|Software—Infrastructure|\n|      3|                      Nvidia Corporation|  $1.186 T| NVDA|United States|Technology|         Semiconductors|\n|      4|                           Broadcom Inc.| $495.95 B| AVGO|United States|Technology|         Semiconductors|\n|      5|Taiwan Semiconductor Manufacturing Co...| $487.64 B| 2330|       Taiwan|Technology|         Semiconductors|\n+-------+----------------------------------------+----------+-----+-------------+----------+-----------------------+\nonly showing top 5 rows\n\nSaved /data/processed/companies_ref\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d4"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d5"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d6"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d7"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d8"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d9"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797604714509_464312857",
+      "id": "paragraph_1797604714509_464312857",
+      "dateCreated": "2026-12-18 14:38:34.527",
+      "dateStarted": "2026-12-18 14:38:35.509",
+      "dateFinished": "2026-12-18 14:39:01.675",
+      "status": "FINISHED"
+    },
+    {
+      "title": "3. Wellfound Startup Directory Ingestion",
+      "text": "%pyspark\nfrom pyspark.sql.types import StructType, StructField, StringType\n\nwf_schema \u003d StructType([\n    StructField(\"company_name\", StringType(), True),\n    StructField(\"domain\", StringType(), True),\n    StructField(\"website_url\", StringType(), True),\n    StructField(\"location\", StringType(), True),\n    StructField(\"founder_or_ceo\", StringType(), True),\n    StructField(\"linkedin_url\", StringType(), True),\n    StructField(\"twitter_url\", StringType(), True),\n    StructField(\"wellfound_url\", StringType(), True),\n])\n\ndf_wf \u003d spark.read.csv(\n    \"/data/raw/Wellfound_Final.csv\",\n    header\u003dTrue,\n    schema\u003dwf_schema,\n    mode\u003d\"PERMISSIVE\"\n)\nwf_count \u003d df_wf.count()\nprint(f\"Wellfound_Final.csv -\u003e Rows: {wf_count:,}, Meaningful Columns: {len(df_wf.columns)}\")\ndf_wf.show(5, truncate\u003d35)\n\ndf_wf.write.mode(\"overwrite\").parquet(\"/data/processed/wellfound_ref\")\nprint(\"Saved /data/processed/wellfound_ref\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 14:39:04.309",
+      "progress": 100,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Wellfound_Final.csv -\u003e Rows: 11,420, Meaningful Columns: 8\n+----------------------------+---------+-----------------------------------+---------+---------------+-----------------------------------+-----------------------------------+-----------------------------------+\n|                company_name|   domain|                        website_url| location| founder_or_ceo|                       linkedin_url|                        twitter_url|                      wellfound_url|\n+----------------------------+---------+-----------------------------------+---------+---------------+-----------------------------------+-----------------------------------+-----------------------------------+\n|      $Earth - Solarpunk Dao|CleanTech|        https://solarpunkdao.earth/|    India|  Utkarsh Patel|https://in.linkedin.com/company/...|https://twitter.com/solarpunkdao...|https://wellfound.com/company/ea...|\n|             2Shores Capital|CleanTech|           https://www.shorecp.com/|  Toronto|       Chim Kan|https://ca.linkedin.com/in/sonny...|https://www.zoominfo.com/c/2shor...|https://wellfound.com/company/2s...|\n|           6Synct Consulting|CleanTech|                https://zero.nexus/|  Toronto|    Alexa Marko|https://ca.linkedin.com/company/...|         https://twitter.com/6SYNCT|https://wellfound.com/company/6s...|\n|ACDC Electric Infrastructure|CleanTech|http://www.acdclaredo.com/index....|    Delhi|   Abhishek Jha|https://www.linkedin.com/company...|      https://twitter.com/acdcinfra|https://wellfound.com/company/ac...|\n|            Action For India|CleanTech|        https://actionforindia.org/|New Delhi|Sanjay Kadaveru|https://au.linkedin.com/company/...|https://twitter.com/ActionForInd...|https://wellfound.com/company/ac...|\n+----------------------------+---------+-----------------------------------+---------+---------------+-----------------------------------+-----------------------------------+-----------------------------------+\nonly showing top 5 rows\n\nSaved /data/processed/wellfound_ref\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d10"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d11"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d12"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d13"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797604741855_339926145",
+      "id": "paragraph_1797604741855_339926145",
+      "dateCreated": "2026-12-18 14:39:01.861",
+      "dateStarted": "2026-12-18 14:39:04.771",
+      "dateFinished": "2026-12-18 14:40:23.439",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "01_Week2_Data_Ingestion_and_Validation",
+  "id": "2NA1GG72X",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.1",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}

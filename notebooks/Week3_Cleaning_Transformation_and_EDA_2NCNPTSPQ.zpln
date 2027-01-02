@@ -1,0 +1,252 @@
+{
+  "paragraphs": [
+    {
+      "title": "1. Raw Data Quality \u0026 Missing Value Assessment",
+      "text": "%pyspark\nfrom pyspark.sql.functions import (\n    col, count, when, isnan, trim, lower, coalesce, lit,\n    date_format, year, month, round as sround, avg, expr\n)\n\ndf_raw \u003d spark.read.csv(\n    \"/data/raw/data_jobs.csv\",\n    header\u003dTrue,\n    inferSchema\u003dTrue,\n    escape\u003d\u0027\"\u0027\n)\n\nraw_count \u003d df_raw.count()\nprint(f\"Raw records: {raw_count:,}\")\n\n# Missing value profile\nnull_exprs \u003d [count(when(col(c).isNull(), c)).alias(c) for c in df_raw.columns]\nnull_row \u003d df_raw.select(null_exprs).collect()[0].asDict()\nprint(\"Missing values per column:\")\nfor k, v in null_row.items():\n    pct \u003d (v / raw_count) * 100\n    print(f\"  {k}: {v:,} ({pct:.2f}%)\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 15:01:02.750",
+      "progress": 25,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Raw records: 785,741\nMissing values per column:\n  job_title_short: 0 (0.00%)\n  job_title: 1 (0.00%)\n  job_location: 1,045 (0.13%)\n  job_via: 8 (0.00%)\n  job_schedule_type: 12,667 (1.61%)\n  job_work_from_home: 0 (0.00%)\n  search_location: 0 (0.00%)\n  job_posted_date: 0 (0.00%)\n  job_no_degree_mention: 0 (0.00%)\n  job_health_insurance: 0 (0.00%)\n  job_country: 49 (0.01%)\n  salary_rate: 752,674 (95.79%)\n  salary_year_avg: 763,738 (97.20%)\n  salary_hour_avg: 775,079 (98.64%)\n  company_name: 1 (0.00%)\n  job_skills: 117,037 (14.90%)\n  job_type_skills: 117,037 (14.90%)\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d0"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d1"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d2"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d3"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d4"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d5"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797606062438_1300101893",
+      "id": "paragraph_1797606062438_1300101893",
+      "dateCreated": "2026-12-18 15:01:02.438",
+      "dateStarted": "2026-12-18 15:01:02.949",
+      "dateFinished": "2026-12-18 15:08:32.106",
+      "status": "FINISHED"
+    },
+    {
+      "title": "2. Deduplication, Salary Normalization \u0026 Parquet Load",
+      "text": "%pyspark\nfrom pyspark.sql.functions import col, trim, when, coalesce, year, month, date_format\n\n# Deduplicate exact records\ndf_dedup \u003d df_raw.dropDuplicates()\n\n# Clean and standardize attributes\ndf_clean \u003d (\n    df_dedup\n    .withColumn(\"job_title_short\", trim(col(\"job_title_short\")))\n    .withColumn(\"job_title\", trim(col(\"job_title\")))\n    .withColumn(\"job_location\", coalesce(trim(col(\"job_location\")), lit(\"Unknown\")))\n    .withColumn(\"job_country\", coalesce(trim(col(\"job_country\")), lit(\"Unknown\")))\n    .withColumn(\"job_schedule_type\", coalesce(trim(col(\"job_schedule_type\")), lit(\"Not Specified\")))\n    .withColumn(\"company_name\", coalesce(trim(col(\"company_name\")), lit(\"Unknown\")))\n    .withColumn(\"posted_year\", year(col(\"job_posted_date\")))\n    .withColumn(\"posted_month\", date_format(col(\"job_posted_date\"), \"yyyy-MM\"))\n    # Normalize salary to annualized USD where reliable (yearly or hourly * 2080)\n    .withColumn(\n        \"salary_annual_raw\",\n        coalesce(\n            col(\"salary_year_avg\").cast(\"double\"),\n            (col(\"salary_hour_avg\").cast(\"double\") * 2080.0)\n        )\n    )\n    .withColumn(\n        \"salary_annual_usd\",\n        when(\n            (col(\"salary_annual_raw\") \u003e\u003d 15000.0) \u0026 (col(\"salary_annual_raw\") \u003c\u003d 600000.0),\n            col(\"salary_annual_raw\")\n        ).otherwise(None)\n    )\n    .filter(col(\"job_title_short\").isNotNull() \u0026 (col(\"job_title_short\") !\u003d \"\"))\n)\n\n# Write Parquet first so subsequent counts read fast columnar storage instead of re-scanning raw CSV\ndf_clean.write.mode(\"overwrite\").parquet(\"/data/processed/jobs_clean\")\nprint(\"Saved /data/processed/jobs_clean (Snappy Parquet)\")\n\ndf_pq \u003d spark.read.parquet(\"/data/processed/jobs_clean\")\nclean_count \u003d df_pq.count()\ndups_removed \u003d raw_count - clean_count\nsalary_valid_count \u003d df_pq.filter(col(\"salary_annual_usd\").isNotNull()).count()\nprint(f\"Final clean records (after deduplication): {clean_count:,} (removed {dups_removed:,} duplicates)\")\nprint(f\"Reliable annualized salary records ($15k-$600k): {salary_valid_count:,} ({salary_valid_count/clean_count*100:.2f}%)\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 15:08:37.491",
+      "progress": 20,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Saved /data/processed/jobs_clean (Snappy Parquet)\nFinal clean records (after deduplication): 785,640 (removed 101 duplicates)\nReliable annualized salary records ($15k-$600k): 32,660 (4.16%)\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d6"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d7"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d8"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d9"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d10"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d11"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d12"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797606516437_50098937",
+      "id": "paragraph_1797606516437_50098937",
+      "dateCreated": "2026-12-18 15:08:36.460",
+      "dateStarted": "2026-12-18 15:08:37.766",
+      "dateFinished": "2026-12-18 15:17:36.568",
+      "status": "FINISHED"
+    },
+    {
+      "title": "3. Exploratory Data Analysis \u0026 BI Exports",
+      "text": "%pyspark\nimport os\nfrom pyspark.sql.functions import col, count, avg, expr, round as sround\n\nos.makedirs(\"/data/processed/bi_exports\", exist_ok\u003dTrue)\ndf \u003d spark.read.parquet(\"/data/processed/jobs_clean\")\ntotal \u003d df.count()\n\n# 1. Job Title Distribution\ndf_titles \u003d (\n    df.groupBy(\"job_title_short\")\n    .agg(\n        count(\"*\").alias(\"job_count\"),\n        sround(avg(\"salary_annual_usd\"), 2).alias(\"avg_salary_usd\")\n    )\n    .orderBy(col(\"job_count\").desc())\n)\ndf_titles.show(20, truncate\u003dFalse)\ndf_titles.toPandas().to_csv(\"/data/processed/bi_exports/job_title_distribution.csv\", index\u003dFalse)\n\n# 2. Country \u0026 Location Analysis\ndf_countries \u003d (\n    df.groupBy(\"job_country\")\n    .agg(\n        count(\"*\").alias(\"job_count\"),\n        sround(avg(\"salary_annual_usd\"), 2).alias(\"avg_salary_usd\")\n    )\n    .orderBy(col(\"job_count\").desc())\n)\ndf_countries.show(15, truncate\u003dFalse)\ndf_countries.toPandas().to_csv(\"/data/processed/bi_exports/location_analysis.csv\", index\u003dFalse)\n\n# 3. Schedule \u0026 Degree Mention Analysis\ndf_exp \u003d (\n    df.groupBy(\"job_schedule_type\", \"job_no_degree_mention\", \"job_work_from_home\")\n    .agg(\n        count(\"*\").alias(\"job_count\"),\n        sround(avg(\"salary_annual_usd\"), 2).alias(\"avg_salary_usd\")\n    )\n    .orderBy(col(\"job_count\").desc())\n)\ndf_exp.show(15, truncate\u003dFalse)\ndf_exp.toPandas().to_csv(\"/data/processed/bi_exports/experience_analysis.csv\", index\u003dFalse)\n\n# 4. Monthly Trend\ndf_monthly \u003d (\n    df.filter(col(\"posted_month\").isNotNull())\n    .groupBy(\"posted_month\")\n    .agg(count(\"*\").alias(\"job_count\"))\n    .orderBy(\"posted_month\")\n)\ndf_monthly.toPandas().to_csv(\"/data/processed/bi_exports/monthly_job_trends.csv\", index\u003dFalse)\n\n# 5. Salary Summary by Role\ndf_salary \u003d (\n    df.filter(col(\"salary_annual_usd\").isNotNull())\n    .select(\n        \"job_title_short\", \"job_country\", \"job_schedule_type\",\n        \"job_work_from_home\", \"job_no_degree_mention\", \"salary_annual_usd\"\n    )\n)\ndf_salary.toPandas().to_csv(\"/data/processed/bi_exports/salary_records.csv\", index\u003dFalse)\nprint(\"Exported Week 3 BI CSVs to /data/processed/bi_exports/\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 15:17:40.036",
+      "progress": 100,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+-------------------------+---------+--------------+\n|job_title_short          |job_count|avg_salary_usd|\n+-------------------------+---------+--------------+\n|Data Analyst             |196050   |87415.68      |\n|Data Engineer            |186216   |126377.36     |\n|Data Scientist           |172263   |125777.65     |\n|Business Analyst         |49053    |90220.34      |\n|Software Engineer        |44918    |110338.68     |\n|Senior Data Engineer     |44561    |142630.39     |\n|Senior Data Scientist    |36955    |147117.2      |\n|Senior Data Analyst      |29214    |110396.58     |\n|Machine Learning Engineer|14079    |124855.91     |\n|Cloud Engineer           |12331    |107238.85     |\n+-------------------------+---------+--------------+\n\n+--------------+---------+--------------+\n|job_country   |job_count|avg_salary_usd|\n+--------------+---------+--------------+\n|United States |206287   |115445.04     |\n|India         |51080    |111956.58     |\n|United Kingdom|40374    |109796.35     |\n|France        |39919    |102919.93     |\n|Germany       |27693    |114108.88     |\n|Spain         |25099    |106071.86     |\n|Singapore     |23693    |104828.33     |\n|Sudan         |21780    |123490.66     |\n|Netherlands   |20629    |113811.3      |\n|Italy         |17012    |93058.32      |\n|Canada        |16026    |120121.4      |\n|Mexico        |15131    |114570.85     |\n|Poland        |14791    |106946.17     |\n|Portugal      |14504    |115468.68     |\n|Australia     |12948    |82625.81      |\n+--------------+---------+--------------+\nonly showing top 15 rows\n\n+------------------------+---------------------+------------------+---------+--------------+\n|job_schedule_type       |job_no_degree_mention|job_work_from_home|job_count|avg_salary_usd|\n+------------------------+---------------------+------------------+---------+--------------+\n|Full-time               |false                |false             |448706   |117907.46     |\n|Full-time               |true                 |false             |196957   |105021.05     |\n|Full-time               |false                |true              |38646    |129513.75     |\n|Full-time               |true                 |true              |17329    |124316.63     |\n|Contractor              |false                |false             |16736    |116533.23     |\n|Contractor              |true                 |false             |10889    |111301.32     |\n|Internship              |false                |false             |7834     |66015.55      |\n|Not Specified           |false                |false             |7544     |81989.88      |\n|Contractor              |false                |true              |4666     |117073.86     |\n|Full-time and Part-time |false                |false             |4567     |96863.64      |\n|Part-time               |false                |false             |4193     |74226.09      |\n|Not Specified           |true                 |false             |3823     |87501.11      |\n|Contractor              |true                 |true              |2500     |108349.48     |\n|Part-time               |true                 |false             |2093     |82840.65      |\n|Full-time and Internship|false                |false             |2075     |61815.0       |\n+------------------------+---------------------+------------------+---------+--------------+\nonly showing top 15 rows\n\nExported Week 3 BI CSVs to /data/processed/bi_exports/\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d13"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d14"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d15"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d16"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d17"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d18"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d19"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d20"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d21"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d22"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d23"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d24"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d25"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d26"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d27"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d28"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d29"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d30"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d31"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d32"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d33"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d34"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d35"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d36"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d37"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d38"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797607058384_1475896494",
+      "id": "paragraph_1797607058384_1475896494",
+      "dateCreated": "2026-12-18 15:17:38.482",
+      "dateStarted": "2026-12-18 15:17:40.818",
+      "dateFinished": "2026-12-18 15:19:36.938",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "02_Week3_Cleaning_Transformation_and_EDA",
+  "id": "2NCNPTSPQ",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.1",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}

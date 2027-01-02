@@ -1,0 +1,195 @@
+{
+  "paragraphs": [
+    {
+      "title": "1. NLP Skill Extraction \u0026 Categorization",
+      "text": "%pyspark\nimport os\nfrom pyspark.sql.functions import (\n    col, explode, lower, trim, regexp_replace, split, count, avg,\n    round as sround, when, lit, countDistinct, sum as ssum\n)\n\nos.makedirs(\"/data/processed/bi_exports\", exist_ok\u003dTrue)\ndf \u003d spark.read.parquet(\"/data/processed/jobs_clean\")\ntotal_jobs \u003d df.count()\nprint(f\"Loaded /data/processed/jobs_clean: {total_jobs:,} records\")\n\n# Tokenize \u0026 clean job_skills array string into individual normalized skill tokens\ndf_skills \u003d (\n    df.filter(col(\"job_skills\").isNotNull())\n    .withColumn(\"skills_str\", regexp_replace(regexp_replace(col(\"job_skills\"), r\"[\\[\\]\u0027]\", \"\"), \u0027\"\u0027, \"\"))\n    .withColumn(\"skill\", explode(split(col(\"skills_str\"), \",\")))\n    .withColumn(\"skill\", lower(trim(col(\"skill\"))))\n    .filter((col(\"skill\") !\u003d \"\") \u0026 col(\"skill\").isNotNull())\n)\n\n# Categorize technical skills into standard BI/NLP domains\nprog_langs \u003d [\"python\", \"sql\", \"r\", \"java\", \"scala\", \"c++\", \"c#\", \"javascript\", \"typescript\", \"go\", \"rust\", \"bash\", \"powershell\", \"julia\", \"matlab\", \"sas\", \"vba\", \"php\", \"ruby\", \"swift\", \"kotlin\", \"perl\"]\nframeworks \u003d [\"spark\", \"pyspark\", \"pandas\", \"numpy\", \"scikit-learn\", \"tensorflow\", \"pytorch\", \"keras\", \"hadoop\", \"airflow\", \"kafka\", \"dbt\", \"matplotlib\", \"seaborn\", \"plotly\", \"nltk\", \"react\", \"angular\", \"django\", \"flask\", \"fastapi\", \"spring\", \"mlflow\", \"xgboost\", \"lightgbm\"]\ndatabases \u003d [\"mysql\", \"postgresql\", \"postgres\", \"mongodb\", \"snowflake\", \"bigquery\", \"redshift\", \"oracle\", \"sql server\", \"sqlite\", \"redis\", \"cassandra\", \"elasticsearch\", \"dynamodb\", \"nosql\", \"mariadb\", \"neo4j\"]\ncloud_tools \u003d [\"aws\", \"azure\", \"gcp\", \"docker\", \"kubernetes\", \"git\", \"github\", \"gitlab\", \"linux\", \"terraform\", \"jenkins\", \"power bi\", \"tableau\", \"excel\", \"looker\", \"qlik\", \"jira\", \"databricks\", \"sap\", \"sas\", \"word\", \"powerpoint\", \"ssis\", \"ssrs\", \"alteryx\"]\n\ndf_skills_cat \u003d df_skills.withColumn(\n    \"skill_category\",\n    when(col(\"skill\").isin(prog_langs), \"Programming Language\")\n    .when(col(\"skill\").isin(frameworks), \"Framework / Library\")\n    .when(col(\"skill\").isin(databases), \"Database\")\n    .when(col(\"skill\").isin(cloud_tools), \"Cloud / BI / Dev Tool\")\n    .otherwise(\"Other Technical Skill\")\n)\n\ndf_skills_agg \u003d (\n    df_skills_cat.groupBy(\"skill\", \"skill_category\")\n    .agg(\n        count(\"*\").alias(\"mention_count\"),\n        sround(avg(\"salary_annual_usd\"), 2).alias(\"avg_salary_usd\")\n    )\n    .withColumn(\"pct_of_all_jobs\", sround((col(\"mention_count\") / lit(total_jobs)) * 100.0, 2))\n    .orderBy(col(\"mention_count\").desc())\n)\n\ndf_skills_agg.show(25, truncate\u003dFalse)\npdf_skills \u003d df_skills_agg.toPandas()\npdf_skills.to_csv(\"/data/processed/bi_exports/skills_demand.csv\", index\u003dFalse)\npdf_skills[pdf_skills[\"skill_category\"] \u003d\u003d \"Programming Language\"].to_csv(\"/data/processed/bi_exports/programming_languages.csv\", index\u003dFalse)\npdf_skills[pdf_skills[\"skill_category\"] \u003d\u003d \"Framework / Library\"].to_csv(\"/data/processed/bi_exports/frameworks_demand.csv\", index\u003dFalse)\npdf_skills[pdf_skills[\"skill_category\"] \u003d\u003d \"Database\"].to_csv(\"/data/processed/bi_exports/database_demand.csv\", index\u003dFalse)\npdf_skills[pdf_skills[\"skill_category\"] \u003d\u003d \"Cloud / BI / Dev Tool\"].to_csv(\"/data/processed/bi_exports/cloud_tools_demand.csv\", index\u003dFalse)\nprint(f\"Unique skills extracted: {len(pdf_skills):,}\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 16:34:00.807",
+      "progress": 16,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Loaded /data/processed/jobs_clean: 785,640 records\n+----------+---------------------+-------------+--------------+---------------+\n|skill     |skill_category       |mention_count|avg_salary_usd|pct_of_all_jobs|\n+----------+---------------------+-------------+--------------+---------------+\n|sql       |Programming Language |384822       |118853.67     |48.98          |\n|python    |Programming Language |380883       |125541.83     |48.48          |\n|aws       |Cloud / BI / Dev Tool|145377       |130481.25     |18.5           |\n|azure     |Cloud / BI / Dev Tool|132525       |125510.22     |16.87          |\n|r         |Programming Language |130884       |118990.86     |16.66          |\n|tableau   |Cloud / BI / Dev Tool|127207       |110553.07     |16.19          |\n|excel     |Cloud / BI / Dev Tool|127011       |91902.1       |16.17          |\n|spark     |Framework / Library  |114604       |136011.72     |14.59          |\n|power bi  |Cloud / BI / Dev Tool|98141        |102807.87     |12.49          |\n|java      |Programming Language |85607        |129200.45     |10.9           |\n|sas       |Programming Language |83396        |105523.97     |10.62          |\n|hadoop    |Framework / Library  |64840        |131856.76     |8.25           |\n|scala     |Programming Language |56883        |137908.27     |7.24           |\n|snowflake |Database             |55011        |132347.44     |7.0            |\n|databricks|Cloud / BI / Dev Tool|53179        |128450.09     |6.77           |\n|gcp       |Cloud / BI / Dev Tool|50725        |128406.17     |6.46           |\n|git       |Cloud / BI / Dev Tool|50223        |124479.12     |6.39           |\n|kafka     |Framework / Library  |49924        |138768.69     |6.35           |\n|airflow   |Framework / Library  |45251        |138957.54     |5.76           |\n|oracle    |Database             |45216        |112665.08     |5.76           |\n|nosql     |Database             |45068        |131410.44     |5.74           |\n|docker    |Cloud / BI / Dev Tool|41712        |126267.93     |5.31           |\n|sql server|Database             |40194        |111491.5      |5.12           |\n|go        |Programming Language |38633        |120720.39     |4.92           |\n|kubernetes|Cloud / BI / Dev Tool|37348        |134994.21     |4.75           |\n+----------+---------------------+-------------+--------------+---------------+\nonly showing top 25 rows\n\nUnique skills extracted: 252\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d0"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d1"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d2"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d3"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d4"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d5"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d6"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d7"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d8"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797611640687_749781986",
+      "id": "paragraph_1797611640687_749781986",
+      "dateCreated": "2026-12-18 16:34:00.689",
+      "dateStarted": "2026-12-18 16:34:00.921",
+      "dateFinished": "2026-12-18 16:38:34.577",
+      "status": "FINISHED"
+    },
+    {
+      "title": "2. Skill Demand Across Job Categories",
+      "text": "%pyspark\nfrom pyspark.sql.window import Window\nfrom pyspark.sql.functions import row_number\n\n# Skill demand comparison across job categories (top 10 skills per role)\ndf_role_skills \u003d (\n    df_skills_cat.groupBy(\"job_title_short\", \"skill\", \"skill_category\")\n    .agg(count(\"*\").alias(\"mention_count\"))\n)\nw \u003d Window.partitionBy(\"job_title_short\").orderBy(col(\"mention_count\").desc())\ndf_top_role_skills \u003d (\n    df_role_skills.withColumn(\"rank\", row_number().over(w))\n    .filter(col(\"rank\") \u003c\u003d 10)\n    .orderBy(\"job_title_short\", \"rank\")\n)\ndf_top_role_skills.show(30, truncate\u003dFalse)\ndf_top_role_skills.toPandas().to_csv(\"/data/processed/bi_exports/skills_by_job_category.csv\", index\u003dFalse)\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 16:38:34.750",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "+----------------+----------+---------------------+-------------+----+\n|job_title_short |skill     |skill_category       |mention_count|rank|\n+----------------+----------+---------------------+-------------+----+\n|Business Analyst|sql       |Programming Language |17346        |1   |\n|Business Analyst|excel     |Cloud / BI / Dev Tool|17107        |2   |\n|Business Analyst|tableau   |Cloud / BI / Dev Tool|9313         |3   |\n|Business Analyst|power bi  |Cloud / BI / Dev Tool|9228         |4   |\n|Business Analyst|python    |Programming Language |8089         |5   |\n|Business Analyst|powerpoint|Cloud / BI / Dev Tool|4583         |6   |\n|Business Analyst|r         |Programming Language |4032         |7   |\n|Business Analyst|word      |Cloud / BI / Dev Tool|3666         |8   |\n|Business Analyst|sap       |Cloud / BI / Dev Tool|3641         |9   |\n|Business Analyst|sas       |Programming Language |3602         |10  |\n|Cloud Engineer  |python    |Programming Language |3116         |1   |\n|Cloud Engineer  |aws       |Cloud / BI / Dev Tool|3075         |2   |\n|Cloud Engineer  |azure     |Cloud / BI / Dev Tool|2943         |3   |\n|Cloud Engineer  |sql       |Programming Language |2227         |4   |\n|Cloud Engineer  |linux     |Cloud / BI / Dev Tool|1637         |5   |\n|Cloud Engineer  |terraform |Cloud / BI / Dev Tool|1607         |6   |\n|Cloud Engineer  |kubernetes|Cloud / BI / Dev Tool|1554         |7   |\n|Cloud Engineer  |java      |Programming Language |1217         |8   |\n|Cloud Engineer  |gcp       |Cloud / BI / Dev Tool|1200         |9   |\n|Cloud Engineer  |docker    |Cloud / BI / Dev Tool|1152         |10  |\n|Data Analyst    |sql       |Programming Language |92422        |1   |\n|Data Analyst    |excel     |Cloud / BI / Dev Tool|66858        |2   |\n|Data Analyst    |python    |Programming Language |57186        |3   |\n|Data Analyst    |tableau   |Cloud / BI / Dev Tool|46453        |4   |\n|Data Analyst    |power bi  |Cloud / BI / Dev Tool|39378        |5   |\n|Data Analyst    |r         |Programming Language |29995        |6   |\n|Data Analyst    |sas       |Programming Language |27996        |7   |\n|Data Analyst    |powerpoint|Cloud / BI / Dev Tool|13822        |8   |\n|Data Analyst    |word      |Cloud / BI / Dev Tool|13562        |9   |\n|Data Analyst    |sap       |Cloud / BI / Dev Tool|11280        |10  |\n+----------------+----------+---------------------+-------------+----+\nonly showing top 30 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d9"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d10"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d11"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d12"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d13"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d14"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d15"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d16"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797611914662_1511572194",
+      "id": "paragraph_1797611914662_1511572194",
+      "dateCreated": "2026-12-18 16:38:34.664",
+      "dateStarted": "2026-12-18 16:38:34.799",
+      "dateFinished": "2026-12-18 16:38:58.339",
+      "status": "FINISHED"
+    },
+    {
+      "title": "3. Executive KPI Summary \u0026 Power BI Export",
+      "text": "%pyspark\nimport pandas as pd\n\n# Executive Overview KPI Summary for Power BI Page 1\nkpis \u003d df.agg(\n    count(\"*\").alias(\"total_job_postings\"),\n    countDistinct(\"company_name\").alias(\"unique_companies\"),\n    countDistinct(\"job_country\").alias(\"unique_countries\"),\n    ssum(when(col(\"job_work_from_home\") \u003d\u003d True, 1).otherwise(0)).alias(\"remote_jobs\"),\n    sround(avg(\"salary_annual_usd\"), 2).alias(\"overall_avg_salary_usd\")\n).collect()[0].asDict()\n\nkpis[\"remote_job_pct\"] \u003d round((kpis[\"remote_jobs\"] / kpis[\"total_job_postings\"]) * 100.0, 2)\nkpis[\"unique_technical_skills\"] \u003d int(len(pdf_skills))\nkpis[\"top_demanded_skill\"] \u003d str(pdf_skills.iloc[0][\"skill\"])\nkpis[\"top_skill_mentions\"] \u003d int(pdf_skills.iloc[0][\"mention_count\"])\n\nprint(\"Executive KPIs:\", kpis)\npd.DataFrame([kpis]).to_csv(\"/data/processed/bi_exports/job_market_overview.csv\", index\u003dFalse)\nprint(\"Saved /data/processed/bi_exports/job_market_overview.csv\")\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-18 16:38:58.670",
+      "progress": 11,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Executive KPIs: {\u0027total_job_postings\u0027: 785640, \u0027unique_companies\u0027: 139984, \u0027unique_countries\u0027: 161, \u0027remote_jobs\u0027: 69537, \u0027overall_avg_salary_usd\u0027: 114879.05, \u0027remote_job_pct\u0027: 8.85, \u0027unique_technical_skills\u0027: 252, \u0027top_demanded_skill\u0027: \u0027sql\u0027, \u0027top_skill_mentions\u0027: 384822}\nSaved /data/processed/bi_exports/job_market_overview.csv\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d17"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d18"
+            },
+            {
+              "jobUrl": "http://8973983a006a:4040/jobs/job?id\u003d19"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797611938581_1682083923",
+      "id": "paragraph_1797611938581_1682083923",
+      "dateCreated": "2026-12-18 16:38:58.582",
+      "dateStarted": "2026-12-18 16:38:58.700",
+      "dateFinished": "2026-12-18 16:39:07.929",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "03_Week4_NLP_Skills_and_BI_Export",
+  "id": "2NCTCD2JV",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.1",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}
