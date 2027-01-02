@@ -1,17 +1,18 @@
-"""Forecast future skill demand (H1 2024) and recommend top future-demand skills.
+"""Project 2027 skill demand from 2023 postings and recommend skills.
 
 Builds monthly skill-mention shares from the 785,640 cleaned 2023 job postings
 (dataset/processed/jobs_clean), backtests five forecasting approaches on a
 3-month holdout (Oct-Dec 2023), refits the selected ML model (pooled Ridge
-autoregression) on all 12 months and recursively forecasts Jan-Jun 2024.
+autoregression) on all 12 months and recursively projects Jan 2024-Dec 2027.
+The 2027 results are exploratory long-range projections based on 2023 data.
 
 Outputs written to power_bi/datasets/:
-  ml_future_demand_skills.csv     ranked future-demand skill recommendations
-  ml_skill_demand_forecast.csv    monthly actual + forecast share for top 10
+  ml_future_demand_skills.csv     ranked exploratory 2027 skill projections
+  ml_skill_demand_forecast.csv    monthly actual + projected share for eligible skills
   ml_skill_forecast_metrics.csv   holdout backtest comparison (Oct-Dec 2023)
 
 Also writes the chart:
-  power_bi/dashboards/charts/07_ml_future_skill_demand_forecast.png
+  power_bi/dashboards/charts/07_ml_2027_skill_demand_projection.png
 """
 
 from __future__ import annotations
@@ -41,11 +42,11 @@ CHART_DIR = ROOT / "power_bi" / "dashboards" / "charts"
 MIN_MEAN_SHARE_PCT = 0.10  # eligible skills: mean monthly share of postings >= 0.10%
 TOP_N = 10  # skills recommended as top future demand
 GROWTH_MIN_FORECAST_SHARE_PCT = 0.50  # min forecast share to be ranked as "fastest rising"
-HORIZON = 6  # forecast months Jan-Jun 2024
+FORECAST_YEAR = 2027
+HORIZON = 48  # recursive projection months Jan 2024-Dec 2027
 RIDGE_ALPHA = 3.0  # selected on training months only (rolling-origin check)
 TRAIN_ORIGINS = list(range(2, 8))  # Mar..Aug origins -> targets Apr..Sep 2023
 TEST_ORIGINS = [8, 9, 10]  # Sep/Oct/Nov origins -> targets Oct/Nov/Dec 2023
-FORECAST_MONTHS = [f"2024-{m:02d}" for m in range(1, HORIZON + 1)]
 
 
 # ----------------------------------------------------------------------------
@@ -188,19 +189,32 @@ def main() -> None:
     metrics_df.to_csv(DS_DIR / "ml_skill_forecast_metrics.csv", index=False)
 
     # ------------------------------------------------------------------
-    # 4. Refit Ridge on all 12 months and forecast Jan-Jun 2024
+    # 4. Refit Ridge on all 12 months and recursively project through 2027
     # ------------------------------------------------------------------
     all_origins = list(range(2, len(months) - 1))  # Mar..Nov origins -> targets Apr..Dec
     X_all, y_all = build_training_set(X, all_origins)
     final_model = make_pipeline(StandardScaler(), Ridge(alpha=RIDGE_ALPHA))
     final_model.fit(X_all, y_all)
-    forecast = recursive_forecast(final_model, X, HORIZON)  # (6, n_skills)
+    forecast = recursive_forecast(final_model, X, HORIZON)  # (48, n_skills)
+    forecast_months = (
+        pd.period_range(start=months[-1], periods=HORIZON + 1, freq="M")[1:]
+        .astype(str)
+        .tolist()
+    )
+    forecast_year_indices = [
+        i for i, month in enumerate(forecast_months) if month.startswith(f"{FORECAST_YEAR}-")
+    ]
+    if len(forecast_year_indices) != 12:
+        raise ValueError(
+            f"The {HORIZON}-month projection from {months[-1]} does not cover all of {FORECAST_YEAR}."
+        )
+    forecast_year = forecast[forecast_year_indices]
 
     q4_share = X[:, -3:].mean(axis=1)  # Oct-Dec 2023 average share
-    forecast_h1 = forecast.mean(axis=0)  # Jan-Jun 2024 average share
-    forecast_jun = forecast[-1]  # Jun 2024 share
-    growth_pct = (forecast_h1 / np.maximum(q4_share, 1e-9) - 1.0) * 100.0
-    growth_pp = forecast_h1 - q4_share
+    forecast_year_share = forecast_year.mean(axis=0)
+    forecast_year_end_share = forecast[forecast_year_indices[-1]]
+    growth_pct = (forecast_year_share / np.maximum(q4_share, 1e-9) - 1.0) * 100.0
+    growth_pp = forecast_year_share - q4_share
 
     skills_df = pd.read_csv(DS_DIR / "skills_demand.csv")
     category_map = skills_df.set_index("skill")["skill_category"].to_dict()
@@ -211,17 +225,20 @@ def main() -> None:
             "skill_category": [category_map.get(s, "Other Technical Skill") for s in eligible],
             "share_2023_pct": overall_share_pct[eligible].to_numpy(),
             "share_q4_2023_pct": q4_share,
-            "forecast_share_h1_2024_pct": forecast_h1,
-            "forecast_share_jun_2024_pct": forecast_jun,
+            "data_cutoff_month": months[-1],
+            "forecast_year": FORECAST_YEAR,
+            "forecast_share_2027_pct": forecast_year_share,
+            "forecast_dec_2027_pct": forecast_year_end_share,
+            "projection_note": "Exploratory long-range projection from 2023 data only",
             "forecast_growth_pct": growth_pct,
             "forecast_growth_pp": growth_pp,
         }
     )
-    out["forecast_rank"] = out["forecast_share_h1_2024_pct"].rank(ascending=False, method="min").astype(int)
+    out["forecast_rank"] = out["forecast_share_2027_pct"].rank(ascending=False, method="min").astype(int)
     out = out.sort_values("forecast_rank").reset_index(drop=True)
 
     # Growth rank among established skills (forecast share >= 0.5%) to avoid tiny-skill noise
-    established = out["forecast_share_h1_2024_pct"] >= GROWTH_MIN_FORECAST_SHARE_PCT
+    established = out["forecast_share_2027_pct"] >= GROWTH_MIN_FORECAST_SHARE_PCT
     out["growth_rank"] = pd.Series(pd.NA, index=out.index, dtype="Int64")
     out.loc[established, "growth_rank"] = (
         out.loc[established, "forecast_growth_pct"].rank(ascending=False, method="min").astype("Int64")
@@ -241,8 +258,11 @@ def main() -> None:
             "skill_category",
             "share_2023_pct",
             "share_q4_2023_pct",
-            "forecast_share_h1_2024_pct",
-            "forecast_share_jun_2024_pct",
+            "data_cutoff_month",
+            "forecast_year",
+            "forecast_share_2027_pct",
+            "forecast_dec_2027_pct",
+            "projection_note",
             "forecast_growth_pct",
             "forecast_growth_pp",
             "growth_rank",
@@ -253,38 +273,43 @@ def main() -> None:
     out.to_csv(DS_DIR / "ml_future_demand_skills.csv", index=False)
 
     # ------------------------------------------------------------------
-    # 5. Monthly actual + forecast series for the top 10 recommended skills
+    # 5. Monthly actual + projection series for all eligible skills
     # ------------------------------------------------------------------
-    top10 = out.loc[out["recommended_top10"] == "Yes", "skill"].tolist()
-    top_idx = [eligible.index(s) for s in top10]
+    projection_skills = out["skill"].tolist()
+    projection_indices = [eligible.index(skill) for skill in projection_skills]
     long_rows = []
-    for idx, skill in zip(top_idx, top10):
+    for idx, skill in zip(projection_indices, projection_skills):
         for m, value in zip(months, X[idx]):
             long_rows.append((skill, category_map.get(skill, "Other Technical Skill"), m, "Actual", round(float(value), 3)))
-        for m, value in zip(FORECAST_MONTHS, forecast[:, idx]):
+        for m, value in zip(forecast_months, forecast[:, idx]):
             long_rows.append((skill, category_map.get(skill, "Other Technical Skill"), m, "Forecast", round(float(value), 3)))
     long_df = pd.DataFrame(long_rows, columns=["skill", "skill_category", "month", "series_type", "demand_share_pct"])
-    long_df["month_index"] = long_df["month"].map({m: i + 1 for i, m in enumerate(months + FORECAST_MONTHS)})
+    long_df["month_index"] = long_df["month"].map({m: i + 1 for i, m in enumerate(months + forecast_months)})
+    long_df["data_cutoff_month"] = months[-1]
+    long_df["projection_note"] = "Exploratory long-range projection from 2023 data only"
     long_df.to_csv(DS_DIR / "ml_skill_demand_forecast.csv", index=False)
 
     # ------------------------------------------------------------------
     # 6. Console summary + chart
     # ------------------------------------------------------------------
-    print("\nTop 10 recommended future-demand skills (forecast H1 2024):")
     print(
-        out.loc[out["recommended_top10"] == "Yes", ["forecast_rank", "skill", "forecast_share_h1_2024_pct", "forecast_growth_pct", "trend_label"]]
+        f"\nTop 10 exploratory skill projections for {FORECAST_YEAR} "
+        f"(trained on 2023 postings; not a current-demand estimate):"
+    )
+    print(
+        out.loc[out["recommended_top10"] == "Yes", ["forecast_rank", "skill", "forecast_share_2027_pct", "forecast_growth_pct", "trend_label"]]
         .round(2)
         .to_string(index=False)
     )
-    rising = out[established].sort_values("growth_rank").head(8)
-    print("\nFastest-rising established skills (forecast share >= 0.5%):")
-    print(rising[["skill", "forecast_share_h1_2024_pct", "forecast_growth_pct", "growth_rank"]].round(2).to_string(index=False))
+    established_changes = out[established].sort_values("growth_rank").head(8)
+    print("\nLargest projected changes among established skills (2027 share >= 0.5%):")
+    print(established_changes[["skill", "forecast_share_2027_pct", "forecast_growth_pct", "growth_rank"]].round(2).to_string(index=False))
 
     make_chart(out, long_df, benchmark_rmse=metrics_df.set_index("Model").loc["Ridge Autoregression", "RMSE"])
 
     print(
         "\nSaved ml_future_demand_skills.csv, ml_skill_demand_forecast.csv, "
-        "ml_skill_forecast_metrics.csv and 07_ml_future_skill_demand_forecast.png"
+        "ml_skill_forecast_metrics.csv and 07_ml_2027_skill_demand_projection.png"
     )
 
 
@@ -295,7 +320,8 @@ def make_chart(skills: pd.DataFrame, long_df: pd.DataFrame, benchmark_rmse: floa
     fig = plt.figure(figsize=(16.5, 6.2), facecolor="white")
     gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.05, 1.25], wspace=0.42, left=0.05, right=0.985, top=0.82, bottom=0.15)
     fig.suptitle(
-        "ML Future Skill Demand Forecast — H1 2024 (Ridge autoregression, 150 skills, holdout RMSE %.3f pp)" % benchmark_rmse,
+        "Exploratory 2027 Skill Demand Projection from 2023 Data "
+        "(Ridge autoregression; 3-month holdout RMSE %.3f pp)" % benchmark_rmse,
         fontsize=15,
         fontweight="bold",
         color=NAVY,
@@ -304,33 +330,36 @@ def make_chart(skills: pd.DataFrame, long_df: pd.DataFrame, benchmark_rmse: floa
 
     # Panel A: Top 10 recommended future-demand skills
     ax = fig.add_subplot(gs[0, 0])
-    top10 = skills.loc[skills["recommended_top10"] == "Yes"].sort_values("forecast_share_h1_2024_pct")
-    bars = ax.barh(top10["skill"], top10["forecast_share_h1_2024_pct"], color=TEAL)
+    top10 = skills.loc[skills["recommended_top10"] == "Yes"].sort_values("forecast_share_2027_pct")
+    bars = ax.barh(top10["skill"], top10["forecast_share_2027_pct"], color=TEAL)
     ax.set_facecolor(LIGHT_BG)
-    ax.set_title("Top 10 Future-Demand Skills (Forecast H1 2024 Avg Share %)", fontsize=11, fontweight="bold", color=NAVY, loc="left")
+    ax.set_title("Top 10 Skills (Projected 2027 Average Share %)", fontsize=11, fontweight="bold", color=NAVY, loc="left")
     ax.set_xlabel("% of job postings mentioning skill", fontsize=9, color=SLATE)
     ax.grid(axis="x", linestyle="--", alpha=0.45)
     ax.tick_params(axis="y", labelsize=9)
     for b in bars:
         ax.text(b.get_width() + 0.8, b.get_y() + b.get_height() / 2, f"{b.get_width():.1f}%", va="center", fontsize=8.5, color=SLATE)
-    ax.set_xlim(0, top10["forecast_share_h1_2024_pct"].max() * 1.18)
+    ax.set_xlim(0, top10["forecast_share_2027_pct"].max() * 1.18)
 
     # Panel B: Fastest-rising established skills
     ax = fig.add_subplot(gs[0, 1])
-    rising = skills.dropna(subset=["growth_rank"]).sort_values("growth_rank").head(8).iloc[::-1]
-    colors = [AMBER if g >= 0 else "#BC4B51" for g in rising["forecast_growth_pct"]]
-    bars = ax.barh(rising["skill"], rising["forecast_growth_pct"], color=colors)
+    established_changes = skills.dropna(subset=["growth_rank"]).sort_values("growth_rank").head(8).iloc[::-1]
+    colors = [AMBER if g >= 0 else "#BC4B51" for g in established_changes["forecast_growth_pct"]]
+    bars = ax.barh(established_changes["skill"], established_changes["forecast_growth_pct"], color=colors)
     ax.set_facecolor(LIGHT_BG)
-    ax.set_title("Fastest-Rising Skills (Forecast Growth % vs Q4 2023)", fontsize=11, fontweight="bold", color=NAVY, loc="left")
-    ax.set_xlabel("% change in share of postings (H1 2024 vs Q4 2023)", fontsize=9, color=SLATE)
+    ax.set_title("Largest Projected Changes vs Q4 2023", fontsize=11, fontweight="bold", color=NAVY, loc="left")
+    ax.set_xlabel("% change in share (2027 avg vs Q4 2023)", fontsize=9, color=SLATE)
     ax.grid(axis="x", linestyle="--", alpha=0.45)
     ax.tick_params(axis="y", labelsize=9)
     for b in bars:
         w = b.get_width()
         ax.text(w + 0.15, b.get_y() + b.get_height() / 2, f"{w:+.1f}%", va="center", fontsize=8.5, color=SLATE)
-    ax.set_xlim(min(0, rising["forecast_growth_pct"].min() * 1.25), rising["forecast_growth_pct"].max() * 1.3)
+    ax.set_xlim(
+        min(0, established_changes["forecast_growth_pct"].min() * 1.25),
+        established_changes["forecast_growth_pct"].max() * 1.3,
+    )
 
-    # Panel C: Actual 2023 + forecast H1 2024 for selected top skills
+    # Panel C: Actual 2023 + recursive projection through 2027
     ax = fig.add_subplot(gs[0, 2])
     palette = [NAVY, TEAL, AMBER, "#6A4C93", BLUE, "#8CB369"]
     focus = [s for s in ["python", "sql", "aws", "spark", "power bi"] if s in long_df["skill"].unique()]
@@ -347,16 +376,16 @@ def make_chart(skills: pd.DataFrame, long_df: pd.DataFrame, benchmark_rmse: floa
             linestyle="--",
         )
     ax.axvline(12.5, color=SLATE, linestyle=":", linewidth=1.2)
-    ax.text(12.7, ax.get_ylim()[1] * 0.97, "Forecast →", fontsize=8.5, color=SLATE, va="top")
+    ax.text(12.7, ax.get_ylim()[1] * 0.97, "Projection →", fontsize=8.5, color=SLATE, va="top")
     ax.set_facecolor(LIGHT_BG)
-    ax.set_title("Monthly Demand Share: Actual 2023 → Forecast H1 2024", fontsize=11, fontweight="bold", color=NAVY, loc="left")
-    ax.set_xticks([1, 4, 7, 10, 13, 16, 18])
-    ax.set_xticklabels(["Jan", "Apr", "Jul", "Oct", "Jan'24", "Apr'24", "Jun'24"], fontsize=8.5)
+    ax.set_title("Actual 2023 → Recursive Projection Through 2027", fontsize=11, fontweight="bold", color=NAVY, loc="left")
+    ax.set_xticks([1, 13, 25, 37, 49, 60])
+    ax.set_xticklabels(["Jan'23", "Jan'24", "Jan'25", "Jan'26", "Jan'27", "Dec'27"], fontsize=8.5)
     ax.set_ylabel("% of postings mentioning skill", fontsize=9, color=SLATE)
     ax.grid(axis="y", linestyle="--", alpha=0.45)
     ax.legend(fontsize=8, loc="center left", frameon=False, ncol=2)
 
-    fig.savefig(CHART_DIR / "07_ml_future_skill_demand_forecast.png", dpi=200)
+    fig.savefig(CHART_DIR / "07_ml_2027_skill_demand_projection.png", dpi=200)
     plt.close(fig)
 
 
